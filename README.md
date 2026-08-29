@@ -10,6 +10,19 @@ AnnMitra is an intelligent food companion and delivery interface designed to opt
 - Order & Tracking Pipeline: Complete flow featuring cart management, coupon application, checkout, and live order status step-tracking.
 
 ## Tech Stack
-- Frontend: Single-file Vanilla HTML5, CSS3 (CSS Variables, Flexbox, Grid), Modern JavaScript (ES6+).
-- APIs & Data: Overpass API (OpenStreetMap data query), Local Database Fallbacks for menu structures, Geolocation API.
-- UI Design System: Custom responsive CSS grid, Poppins & Inter typography, animated Mitra Orb status components.
+# Development Tools I Used
+
+- VS Code -  for editing and debugging.
+- HTML, CSS, and JavaScript - for the single-page application.
+- Browser Geolocation API - to request the user’s current latitude and longitude.
+- OpenStreetMap Overpass API - to find restaurants near those coordinates.
+- OpenStreetMap data - for restaurant names, cuisine types, addresses, and amenities.
+
+# Reticle Tools
+
+- `read_page` 
+- `click_element` 
+- `screenshot_page` .
+- `navigate_page` 
+- `run_playwright_code` 
+- Console and page-error inspection to identify runtime problems.
