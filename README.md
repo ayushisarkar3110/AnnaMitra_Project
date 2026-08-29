@@ -1,4 +1,4 @@
-AnnMitra — Har Meal, Soch Samajh Kar.
+AnnMitra - Har Meal, Soch Samajh Kar.
 
 AnnMitra is an intelligent food companion and delivery interface designed to optimize your daily nutrition around your goals, budget, allergies, and cravings.
 
