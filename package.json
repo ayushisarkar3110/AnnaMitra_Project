@@ -1,0 +1,6 @@
+{
+    "liveServer.settings.port": 5501,
+    "devDependencies": {
+        "@reticlehq/react": "^2.12.0"
+    }
+}
