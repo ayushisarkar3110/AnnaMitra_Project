@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnnMitra — Har Meal, Soch Samajh Kar.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#22C55E;
+  --primary-dark:#16A34A;
+  --primary-tint:#DCFCE7;
+  --secondary:#F97316;
+  --secondary-tint:#FFEDD5;
+  --bg:#FFFFFF;
+  --card:#F8FAFC;
+  --text:#1F2937;
+  --soft:#6B7280;
+  --ink:#0F172A;
+  --border:#E7EAEE;
+  --r-lg:24px;
+  --r-md:20px;
+  --r-sm:16px;
+  --shadow:0 10px 30px rgba(15,23,42,0.06);
+  --shadow-hover:0 20px 45px rgba(34,197,94,0.18);
+  --glass:rgba(255,255,255,0.65);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{
+  font-family:'Poppins',sans-serif;
+  color:var(--ink);
+  margin:0;
+  letter-spacing:-0.02em;
+}
+p{margin:0;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+
+/* ---------- Prototype nav ---------- */
+.proto-nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 18px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+  white-space:nowrap;
+}
+.proto-nav::-webkit-scrollbar{height:0;}
+.proto-logo{
+  font-weight:800;font-size:15px;color:var(--ink);
+  display:flex;align-items:center;gap:6px;flex-shrink:0;margin-right:6px;
+}
+.proto-logo .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));}
+.pill{
+  flex-shrink:0;
+  font-size:12.5px;font-weight:600;color:var(--soft);
+  padding:8px 14px;border-radius:100px;
+  background:transparent;transition:all .25s ease;
+}
+.pill:hover{background:var(--primary-tint);color:var(--primary-dark);}
+.pill.active{background:var(--ink);color:#fff;}
+
+/* ---------- Screens ---------- */
+#app{padding-top:52px;min-height:100vh;}
+.screen{display:none;min-height:calc(100vh - 52px);animation:fadeIn .5s ease;}
+.screen.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.wrap{max-width:1160px;margin:0 auto;padding:32px 24px 120px;}
+.section-title{font-size:22px;font-weight:700;margin-bottom:4px;}
+.section-sub{color:var(--soft);font-size:14px;margin-bottom:20px;}
+
+/* ---------- Reusable ---------- */
+.card{
+  background:var(--card);
+  border-radius:var(--r-lg);
+  padding:22px;
+  border:1px solid var(--border);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.5);
+}
+.grid{display:grid;gap:18px;}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr);}.grid-3{grid-template-columns:repeat(2,1fr);}.grid-2{grid-template-columns:1fr;}}
+@media(max-width:560px){.grid-4{grid-template-columns:1fr 1fr;}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:100px;font-weight:600;font-size:14.5px;
+  transition:all .25s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;box-shadow:0 10px 24px rgba(34,197,94,0.3);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(34,197,94,0.4);}
+.btn-secondary{
+  background:var(--secondary-tint);color:var(--secondary);
+}
+.btn-secondary:hover{background:var(--secondary);color:#fff;}
+.btn-ghost{background:#fff;border:1px solid var(--border);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary-dark);}
+.btn-block{width:100%;}
+
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:100px;
+}
+.badge-green{background:var(--primary-tint);color:var(--primary-dark);}
+.badge-orange{background:var(--secondary-tint);color:var(--secondary);}
+.badge-ink{background:var(--ink);color:#fff;}
+
+.chip{
+  padding:9px 16px;border-radius:100px;border:1.5px solid var(--border);
+  font-size:13px;font-weight:600;color:var(--text);background:#fff;
+  transition:all .2s ease;
+}
+.chip.selected{background:var(--ink);color:#fff;border-color:var(--ink);}
+.chip:hover{border-color:var(--primary);}
+
+/* Mitra orb — signature element */
+.mitra-orb{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  background:conic-gradient(from 0deg,var(--primary),var(--secondary),var(--primary));
+  position:relative;display:flex;align-items:center;justify-content:center;
+  animation:spin 6s linear infinite;
+}
+.mitra-orb::after{
+  content:'';position:absolute;inset:3px;border-radius:50%;
+  background:#fff;
+}
+.mitra-orb .core{
+  position:relative;z-index:2;width:14px;height:14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  animation:pulse 2.2s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.25);opacity:.7;}}
+
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+/* Bottom nav */
+.bottom-nav{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;background:var(--glass);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.6);border-radius:100px;padding:8px;
+  box-shadow:0 12px 34px rgba(15,23,42,0.12);z-index:500;
+}
+.bn-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:9px 16px;border-radius:100px;font-size:10.5px;font-weight:600;color:var(--soft);
+  transition:all .25s ease;
+}
+.bn-item.active{background:var(--ink);color:#fff;}
+.bn-item:hover{color:var(--primary-dark);}
+
+/* Progress ring */
+.ring-wrap{position:relative;width:88px;height:88px;flex-shrink:0;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-label .num{font-family:'Poppins';font-weight:700;font-size:17px;color:var(--ink);}
+.ring-label .txt{font-size:9.5px;color:var(--soft);font-weight:600;}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:14px 22px;border-radius:100px;
+  font-size:13.5px;font-weight:600;box-shadow:0 14px 34px rgba(15,23,42,0.25);
+  z-index:2000;opacity:0;transition:all .35s ease;display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* Skeleton */
+.skeleton{background:linear-gradient(90deg,#EEF1F5 25%,#F7F9FB 50%,#EEF1F5 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:14px;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+hr.div{border:none;border-top:1px solid var(--border);margin:18px 0;}
+
+/* =====================================================
+   SPLASH
+===================================================== */
+#screen-splash .splash-wrap{
+  min-height:calc(100vh - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle at 50% 0%,var(--primary-tint) 0%,#fff 60%);
+  padding:40px 24px;
+}
+.splash-orb-big{
+  width:130px;height:130px;border-radius:50%;margin-bottom:28px;
+  background:conic-gradient(from 0deg,var(--primary),var(--secondary),var(--primary));
+  position:relative;animation:spin 8s linear infinite;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 30px 60px rgba(34,197,94,0.25);
+}
+.splash-orb-big::after{content:'';position:absolute;inset:8px;border-radius:50%;background:#fff;}
+.splash-orb-big .leaf{position:relative;z-index:2;font-size:40px;}
+#screen-splash h1{font-size:38px;font-weight:800;margin-bottom:10px;}
+#screen-splash .tagline{color:var(--soft);font-size:16px;font-weight:500;margin-bottom:36px;}
+#screen-splash .tagline b{color:var(--primary-dark);}
+
+/* =====================================================
+   AUTH
+===================================================== */
+.auth-wrap{max-width:420px;margin:60px auto;padding:0 24px 60px;}
+.auth-card{padding:36px 30px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--soft);margin-bottom:7px;}
+.field input{
+  width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--border);
+  font-size:14.5px;font-family:inherit;background:#fff;transition:border .2s ease;
+}
+.field input:focus{outline:none;border-color:var(--primary);}
+.field input.invalid{border-color:#EF4444;}
+.field-error{display:none;font-size:11.5px;color:#EF4444;font-weight:600;margin-top:6px;}
+.field-error.show{display:block;}
+.divider-or{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:12px;margin:20px 0;}
+.divider-or::before,.divider-or::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* =====================================================
+   HOME
+===================================================== */
+.hero-greet{
+  border-radius:var(--r-lg);
+  background:linear-gradient(135deg,var(--ink) 0%,#1e293b 100%);
+  color:#fff;padding:28px 26px;margin-bottom:20px;position:relative;overflow:hidden;
+}
+.hero-greet::before{
+  content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,197,94,0.35),transparent 70%);
+}
+.hero-greet .greet-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+.hero-greet h2{color:#fff;font-size:22px;margin-bottom:4px;}
+.hero-greet p{color:#CBD5E1;font-size:13.5px;}
+
+.smart-meal-card{
+  margin-top:18px;border-radius:18px;padding:18px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  position:relative;z-index:2;
+}
+.smart-meal-card .sm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sm-stats{display:flex;gap:18px;margin-bottom:16px;}
+.sm-stat{color:#fff;}
+.sm-stat .val{font-family:'Poppins';font-weight:700;font-size:18px;}
+.sm-stat .lab{font-size:11px;color:#94A3B8;}
+
+.searchbar{
+  display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1.5px solid var(--border);border-radius:100px;padding:14px 20px;margin:22px 0;
+}
+.searchbar input{border:none;background:none;outline:none;font-size:14px;flex:1;font-family:inherit;}
+.searchbar .icon{color:var(--soft);}
+
+.cat-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px;}
+.cat-item{
+  flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;
+  width:78px;text-align:center;cursor:pointer;
+}
+.cat-circle{
+  width:60px;height:60px;border-radius:50%;background:var(--primary-tint);
+  display:flex;align-items:center;justify-content:center;font-size:30px;
+  transition:all .25s ease;border:2px solid transparent;
+}
+.cat-item:hover .cat-circle{transform:scale(1.08);background:var(--secondary-tint);}
+.cat-item.active .cat-circle{background:var(--ink);border-color:var(--ink);transform:scale(1.05);}
+.cat-item.active .cat-circle{filter:brightness(1);}
+.cat-item.active span{color:var(--ink);}
+.cat-item span{font-size:11.5px;font-weight:600;color:var(--soft);transition:color .2s ease;}
+
+.food-card{overflow:hidden;padding:0;}
+.food-card .img{height:130px;background:linear-gradient(135deg,var(--primary-tint),var(--secondary-tint));display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;}
+.food-card .badges{position:absolute;top:10px;left:10px;display:flex;gap:6px;}
+.food-card .dist-pill{position:absolute;top:10px;right:10px;background:rgba(15,23,42,0.75);color:#fff;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:100px;backdrop-filter:blur(6px);}
+.food-card .body{padding:16px;}
+.food-card h4{font-size:15px;margin-bottom:4px;}
+.food-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--soft);}
+.food-card .price{font-family:'Poppins';font-weight:700;color:var(--ink);font-size:15px;}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px;}
+.section-head h3{font-size:17px;}
+.section-head .see-all{font-size:12.5px;font-weight:700;color:var(--primary-dark);}
+
+.offer-strip{
+  border-radius:var(--r-md);padding:20px 24px;margin-top:26px;
+  background:linear-gradient(120deg,var(--secondary) 0%,#FB923C 100%);
+  color:#fff;display:flex;justify-content:space-between;align-items:center;
+}
+.offer-strip h4{color:#fff;font-size:16px;margin-bottom:3px;}
+.offer-strip p{color:#FFEDD5;font-size:12.5px;}
+
+/* =====================================================
+   AI PLANNER
+===================================================== */
+.planner-hero{
+  border-radius:var(--r-lg);padding:30px;margin-bottom:26px;
+  background:linear-gradient(135deg,var(--primary-tint) 0%,#fff 60%);
+  border:1px solid var(--border);
+}
+.planner-hero .tag{margin-bottom:12px;}
+.planner-hero h2{font-size:26px;margin-bottom:8px;max-width:520px;}
+.planner-hero p{color:var(--soft);font-size:14px;max-width:480px;}
+
+.form-block{margin-bottom:24px;}
+.form-block > label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;}
+.chips-row{display:flex;gap:10px;flex-wrap:wrap;}
+
+.goal-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.goal-card{
+  padding:18px 14px;border-radius:18px;border:1.5px solid var(--border);background:#fff;
+  text-align:center;transition:all .25s ease;
+}
+.goal-card .emoji{font-size:26px;margin-bottom:8px;}
+.goal-card span{font-size:12.5px;font-weight:700;}
+.goal-card.selected{border-color:var(--primary);background:var(--primary-tint);}
+@media(max-width:560px){.goal-cards{grid-template-columns:1fr 1fr 1fr;}.goal-card .emoji{font-size:20px;}.goal-card span{font-size:10.5px;}}
+
+.slider-row{display:flex;align-items:center;gap:16px;}
+.slider-row input[type=range]{flex:1;accent-color:var(--primary);height:6px;}
+.budget-val{font-family:'Poppins';font-weight:700;color:var(--primary-dark);min-width:70px;text-align:right;}
+
+.generate-btn-wrap{text-align:center;margin:28px 0 8px;}
+
+.plan-result{display:none;}
+.plan-result.show{display:block;animation:fadeIn .5s ease;}
+.meal-card{margin-bottom:16px;}
+.meal-card .mc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px;}
+.meal-card .mc-icon{width:56px;height:56px;border-radius:16px;background:var(--secondary-tint);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.meal-card h4{font-size:15.5px;margin-bottom:3px;}
+.meal-card .sub{font-size:12px;color:var(--soft);}
+.macro-row{display:flex;gap:20px;margin:14px 0;flex-wrap:wrap;}
+.macro{text-align:center;}
+.macro .num{font-family:'Poppins';font-weight:700;font-size:15px;color:var(--ink);}
+.macro .lab{font-size:10.5px;color:var(--soft);font-weight:600;}
+.meal-card .mc-actions{display:flex;gap:10px;margin-top:12px;}
+.meal-card .mc-actions .btn{padding:9px 16px;font-size:12.5px;}
+
+.nutri-summary{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-around;}
+
+/* =====================================================
+   RESTAURANT / FOOD DETAILS
+===================================================== */
+.rest-banner{
+  height:220px;border-radius:var(--r-lg);background:linear-gradient(135deg,#0f172a,#1e293b);
+  position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px;color:#fff;
+}
+.rest-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(34,197,94,0.35),transparent 60%);}
+.rest-banner .rb-info{position:relative;z-index:2;}
+.rest-banner h2{color:#fff;font-size:22px;}
+.rest-stats{display:flex;gap:16px;margin:16px 0 22px;flex-wrap:wrap;}
+.rstat{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);font-weight:600;}
+.menu-tabs{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px;}
+
+.fd-hero{height:260px;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--secondary-tint),var(--primary-tint));display:flex;align-items:center;justify-content:center;font-size:70px;margin-bottom:20px;}
+.ingredient-list{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.allergy-warn{
+  display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:16px;
+  background:#FFF7ED;border:1px solid #FED7AA;margin:18px 0;
+}
+.allergy-warn .icon{color:var(--secondary);flex-shrink:0;margin-top:1px;}
+.review-item{padding:14px 0;border-bottom:1px solid var(--border);}
+.review-item:last-child{border-bottom:none;}
+.stars{color:var(--secondary);font-size:13px;}
+
+/* =====================================================
+   CART / CHECKOUT
+===================================================== */
+.cart-item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);}
+.cart-item:last-child{border-bottom:none;}
+.cart-item .ci-img{width:60px;height:60px;border-radius:14px;background:var(--primary-tint);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.qty-ctrl{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:100px;padding:6px 10px;}
+.qty-ctrl button{width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--border);font-weight:700;}
+.coupon-row{display:flex;gap:10px;margin:20px 0;}
+.coupon-row input{flex:1;padding:13px 16px;border-radius:14px;border:1.5px dashed var(--border);font-family:inherit;}
+.price-row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--soft);padding:6px 0;}
+.price-row.total{color:var(--ink);font-weight:700;font-size:16px;border-top:1px solid var(--border);margin-top:8px;padding-top:14px;}
+
+.checkout-step{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.checkout-step:last-child{border-bottom:none;}
+.checkout-step .num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+.pay-option{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1.5px solid var(--border);border-radius:16px;margin-bottom:10px;}
+.pay-option.selected{border-color:var(--primary);background:var(--primary-tint);}
+textarea{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--border);font-family:inherit;resize:vertical;min-height:70px;}
+
+/* =====================================================
+   TRACKING
+===================================================== */
+.timeline{position:relative;padding-left:34px;}
+.timeline::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--border);}
+.t-step{position:relative;padding-bottom:28px;}
+.t-step::before{
+  content:'';position:absolute;left:-34px;top:0;width:24px;height:24px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--border);
+}
+.t-step.done::before{background:var(--primary);border-color:var(--primary);}
+.t-step.active::before{background:var(--secondary);border-color:var(--secondary);box-shadow:0 0 0 5px var(--secondary-tint);}
+.t-step h4{font-size:14.5px;margin-bottom:2px;}
+.t-step p{font-size:12px;color:var(--soft);}
+.map-box{
+  height:200px;border-radius:var(--r-md);margin:20px 0;
+  background:repeating-linear-gradient(45deg,#F1F5F9,#F1F5F9 10px,#F8FAFC 10px,#F8FAFC 20px);
+  display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:13px;font-weight:600;
+  border:1px solid var(--border);
+}
+.partner-card{display:flex;align-items:center;gap:14px;}
+.partner-avatar{width:54px;height:54px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Poppins';font-weight:700;flex-shrink:0;}
+
+/* =====================================================
+   DASHBOARD / INSIGHTS / PROFILE
+===================================================== */
+.stat-card{text-align:center;}
+.stat-card .ring-wrap{margin:0 auto 10px;}
+.stat-card .stat-title{font-size:13px;font-weight:700;color:var(--ink);}
+
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;padding:10px 0;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;}
+.bar-col .bar{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--primary),var(--primary-dark));transition:height .6s ease;}
+.bar-col .bar.today{background:linear-gradient(180deg,var(--secondary),#EA580C);}
+.bar-col span{font-size:11px;color:var(--soft);font-weight:600;}
+
+.score-gauge{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.history-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.history-item:last-child{border-bottom:none;}
+
+.profile-head{display:flex;gap:18px;align-items:center;margin-bottom:24px;}
+.profile-avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Poppins';font-weight:700;font-size:26px;flex-shrink:0;}
+.stat-mini{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.stat-mini:last-child{border-bottom:none;}
+.stat-mini .k{color:var(--soft);}
+.stat-mini .v{font-weight:700;color:var(--ink);}
+
+/* =====================================================
+   ADMIN
+===================================================== */
+.admin-stat{display:flex;justify-content:space-between;align-items:flex-start;}
+.admin-stat .val{font-family:'Poppins';font-weight:700;font-size:24px;}
+.trend-up{color:var(--primary-dark);font-size:12px;font-weight:700;}
+.admin-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.act-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.act-item:last-child{border-bottom:none;}
+.act-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+table th{text-align:left;color:var(--soft);font-weight:700;font-size:11.5px;padding:8px 6px;border-bottom:1px solid var(--border);}
+table td{padding:10px 6px;border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<nav class="proto-nav" id="protoNav">
+  <div class="proto-logo"><span class="dot"></span>AnnMitra</div>
+  <button class="pill" data-screen="splash">Splash</button>
+  <button class="pill" data-screen="auth">Login</button>
+  <button class="pill" data-screen="home">Home</button>
+  <button class="pill" data-screen="planner">AI Planner</button>
+  <button class="pill" data-screen="restaurant">Restaurant</button>
+  <button class="pill" data-screen="fooddetails">Food Details</button>
+  <button class="pill" data-screen="cart">Cart</button>
+  <button class="pill" data-screen="checkout">Checkout</button>
+  <button class="pill" data-screen="tracking">Tracking</button>
+  <button class="pill" data-screen="dashboard">Nutrition</button>
+  <button class="pill" data-screen="insights">AI Insights</button>
+  <button class="pill" data-screen="profile">Profile</button>
+  <button class="pill" data-screen="admin">Admin</button>
+</nav>
+
+<main id="app">
+
+  <!-- ================= SPLASH ================= -->
+  <section class="screen active" id="screen-splash">
+    <div class="splash-wrap">
+      <div class="splash-orb-big"><span class="leaf">🌿</span></div>
+      <h1>AnnMitra</h1>
+      <p class="tagline">Har Meal, <b>Soch Samajh Kar.</b></p>
+      <p style="max-width:320px;color:var(--soft);font-size:13.5px;margin-bottom:34px;">Your AI food companion — meals chosen around your goals, budget, allergies and cravings.</p>
+      <button class="btn btn-primary" onclick="goTo('auth')">Get Started →</button>
+    </div>
+  </section>
+
+  <!-- ================= AUTH ================= -->
+  <section class="screen" id="screen-auth">
+    <div class="auth-wrap">
+      <div class="card glass auth-card">
+        <div class="mitra-orb" style="margin-bottom:18px;"><span class="core"></span></div>
+        <h2 style="font-size:22px;margin-bottom:6px;">Welcome to AnnMitra</h2>
+        <p style="color:var(--soft);font-size:13.5px;margin-bottom:26px;">Sign in to get meals matched to you.</p>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@email.com" oninput="clearFieldError('loginEmail')">
+          <p class="field-error" id="loginEmailError"></p>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" oninput="clearFieldError('loginPassword')">
+          <p class="field-error" id="loginPasswordError"></p>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="handleLogin()">Log In</button>
+        <div class="divider-or">OR</div>
+        <button class="btn btn-ghost btn-block" onclick="toast('Signed in with Google'); goTo('home')">Continue with Google</button>
+        <p style="text-align:center;font-size:12.5px;color:var(--soft);margin-top:20px;">New here? <b style="color:var(--primary-dark);cursor:pointer;" onclick="toast('Sign-up form coming right up')">Create an account</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOME ================= -->
+  <section class="screen" id="screen-home">
+    <div class="wrap">
+      <div class="hero-greet">
+        <div class="greet-top">
+          <div>
+            <h2>Good Evening, Ayushi 👋</h2>
+            <p>Let's make today's meals count.</p>
+          </div>
+          <div class="mitra-orb"><span class="core"></span></div>
+        </div>
+        <div class="smart-meal-card">
+          <div class="sm-top">
+            <div>
+              <div class="badge badge-green" style="margin-bottom:6px;">✦ AI Pick</div>
+              <h3 style="color:#fff;font-size:16px;">Today's Smart Meal</h3>
+            </div>
+          </div>
+          <div class="sm-stats">
+            <div class="sm-stat"><div class="val">520</div><div class="lab">Calories</div></div>
+            <div class="sm-stat"><div class="val">34g</div><div class="lab">Protein</div></div>
+            <div class="sm-stat"><div class="val">₹149</div><div class="lab">Budget</div></div>
+          </div>
+          <button class="btn btn-primary" onclick="toast('Order placed for Smart Meal 🌱')">Order Now</button>
+        </div>
+      </div>
+
+      <div class="searchbar">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="homeSearch" placeholder="Search meals, restaurants, cuisines..." onkeydown="if(event.key==='Enter'){searchHome(this.value);}">
+      </div>
+
+      <div class="cat-row">
+        <div class="cat-item" onclick="selectCategory(this,'Healthy')"><div class="cat-circle">🥗</div><span>Healthy</span></div>
+        <div class="cat-item" onclick="selectCategory(this,'Indian')"><div class="cat-circle">🍛</div><span>Indian</span></div>
+        <div class="cat-item" onclick="selectCategory(this,'Asian')"><div class="cat-circle">🍜</div><span>Asian</span></div>
+        <div class="cat-item" onclick="selectCategory(this,'Italian')"><div class="cat-circle">🍕</div><span>Italian</span></div>
+        <div class="cat-item" onclick="selectCategory(this,'Drinks')"><div class="cat-circle">🥤</div><span>Drinks</span></div>
+        <div class="cat-item" onclick="selectCategory(this,'Dessert')"><div class="cat-circle">🍰</div><span>Dessert</span></div>
+      </div>
+
+      <div class="section-head">
+        <h3>Nearby Restaurants</h3>
+        <button class="btn btn-secondary" id="locateBtn" onclick="findNearbyRestaurants()" style="padding:8px 14px;font-size:12px;">📍 Use My Location</button>
+      </div>
+      <p class="section-sub" id="locateStatus" style="margin-top:-12px;">Showing popular picks near Delhi — tap a category above, or use your location for restaurants closest to you.</p>
+      <div class="grid grid-3" id="nearbyGrid">
+        <div class="card food-card" onclick="openRestaurant(0)" style="cursor:pointer;">
+          <div class="img">🥙<div class="badges"><span class="badge badge-green">Healthy</span></div></div>
+          <div class="body"><h4>Green Bowl Kitchen</h4><p style="font-size:12px;color:var(--soft);">Salads · Bowls · Wraps</p>
+          <div class="meta"><span>⭐ 4.7 · 22 min</span><span class="price">₹200</span></div></div>
+        </div>
+        <div class="card food-card" onclick="openRestaurant(1)" style="cursor:pointer;">
+          <div class="img">🍲<div class="badges"><span class="badge badge-orange">AI Recommended</span></div></div>
+          <div class="body"><h4>Dal Chawal Co.</h4><p style="font-size:12px;color:var(--soft);">North Indian · Home style</p>
+          <div class="meta"><span>⭐ 4.5 · 28 min</span><span class="price">₹180</span></div></div>
+        </div>
+        <div class="card food-card" onclick="openRestaurant(2)" style="cursor:pointer;">
+          <div class="img">🍣<div class="badges"><span class="badge badge-green">Healthy</span></div></div>
+          <div class="body"><h4>Umami Sushi Bar</h4><p style="font-size:12px;color:var(--soft);">Japanese · Low carb</p>
+          <div class="meta"><span>⭐ 4.8 · 30 min</span><span class="price">₹350</span></div></div>
+        </div>
+      </div>
+      <p id="dataAttribution" style="display:none;font-size:10.5px;color:var(--soft);text-align:right;margin-top:8px;">Restaurant data © OpenStreetMap contributors</p>
+
+      <div class="section-head"><h3>Trending Meals</h3><button class="see-all" onclick="toast('Showing all trending meals')">See all</button></div>
+      <div class="grid grid-4">
+        <div class="card food-card" onclick="openTrending(0)" style="cursor:pointer;padding:0;">
+          <div class="img" style="height:100px;font-size:48px;">🥣</div>
+          <div class="body" style="padding:12px;"><h4 style="font-size:13px;">Quinoa Power Bowl</h4><div class="meta"><span>410 kcal</span><span class="price" style="font-size:13px;">₹220</span></div></div>
+        </div>
+        <div class="card food-card" onclick="openTrending(1)" style="cursor:pointer;padding:0;">
+          <div class="img" style="height:100px;font-size:48px;">🍗</div>
+          <div class="body" style="padding:12px;"><h4 style="font-size:13px;">Grilled Chicken</h4><div class="meta"><span>380 kcal</span><span class="price" style="font-size:13px;">₹260</span></div></div>
+        </div>
+        <div class="card food-card" onclick="openTrending(2)" style="cursor:pointer;padding:0;">
+          <div class="img" style="height:100px;font-size:48px;">🥑</div>
+          <div class="body" style="padding:12px;"><h4 style="font-size:13px;">Avocado Toast</h4><div class="meta"><span>290 kcal</span><span class="price" style="font-size:13px;">₹190</span></div></div>
+        </div>
+        <div class="card food-card" onclick="openTrending(3)" style="cursor:pointer;padding:0;">
+          <div class="img" style="height:100px;font-size:48px;">🍜</div>
+          <div class="body" style="padding:12px;"><h4 style="font-size:13px;">Miso Ramen</h4><div class="meta"><span>450 kcal</span><span class="price" style="font-size:13px;">₹240</span></div></div>
+        </div>
+      </div>
+
+      <div class="offer-strip">
+        <div><h4>30% off your first AI Meal Plan</h4><p>Use code SMART30 at checkout</p></div>
+        <button class="btn btn-ghost" style="background:rgba(255,255,255,0.2);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="toast('Code SMART30 copied — apply it in Cart')">Claim</button>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="bn-item" data-screen="home" onclick="goTo('home')">🏠<span>Home</span></div>
+      <div class="bn-item" data-screen="planner" onclick="goTo('planner')">✦<span>Planner</span></div>
+      <div class="bn-item" data-screen="cart" onclick="goTo('cart')">🛒<span>Cart</span></div>
+      <div class="bn-item" data-screen="dashboard" onclick="goTo('dashboard')">📊<span>Stats</span></div>
+      <div class="bn-item" data-screen="profile" onclick="goTo('profile')">👤<span>Profile</span></div>
+    </div>
+  </section>
+
+  <!-- ================= AI PLANNER ================= -->
+  <section class="screen" id="screen-planner">
+    <div class="wrap">
+      <div class="planner-hero">
+        <div class="badge badge-green tag">✦ Hero Feature</div>
+        <h2>AI Meal Planner</h2>
+        <p>Tell Mitra your goal, budget and allergies — get a full day's meal plan built around real nutrition, not guesswork.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:22px;">
+        <div class="form-block">
+          <label>Your Goal</label>
+          <div class="goal-cards">
+            <div class="goal-card selected" data-goal="Weight Loss"><div class="emoji">🔥</div><span>Weight Loss</span></div>
+            <div class="goal-card" data-goal="Muscle Gain"><div class="emoji">💪</div><span>Muscle Gain</span></div>
+            <div class="goal-card" data-goal="Maintain Weight"><div class="emoji">⚖️</div><span>Maintain Weight</span></div>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <label>Daily Budget</label>
+          <div class="slider-row">
+            <input type="range" id="budgetSlider" min="150" max="800" step="10" value="350" oninput="document.getElementById('budgetVal').textContent='₹'+this.value">
+            <div class="budget-val" id="budgetVal">₹350</div>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <label>Allergies</label>
+          <div class="chips-row" id="allergyChips">
+            <button class="chip" data-allergy="Peanuts">Peanuts</button>
+            <button class="chip" data-allergy="Dairy">Dairy</button>
+            <button class="chip" data-allergy="Gluten">Gluten</button>
+            <button class="chip" data-allergy="Shellfish">Shellfish</button>
+            <button class="chip" data-allergy="Soy">Soy</button>
+            <button class="chip selected" data-allergy="None">None</button>
+          </div>
+        </div>
+
+        <div class="form-block" style="margin-bottom:6px;">
+          <label>Food Preference</label>
+          <div class="chips-row" id="prefChips">
+            <button class="chip selected" data-pref="Veg">🥦 Veg</button>
+            <button class="chip" data-pref="Non-Veg">🍗 Non-Veg</button>
+            <button class="chip" data-pref="Vegan">🌱 Vegan</button>
+          </div>
+        </div>
+
+        <div class="generate-btn-wrap">
+          <button class="btn btn-primary" style="padding:16px 34px;font-size:15px;" onclick="generateMeal()">✦ Generate AI Meal</button>
+        </div>
+      </div>
+
+      <div id="plannerSkeleton" style="display:none;">
+        <div class="skeleton" style="height:110px;margin-bottom:14px;"></div>
+        <div class="skeleton" style="height:110px;margin-bottom:14px;"></div>
+        <div class="skeleton" style="height:110px;"></div>
+      </div>
+
+      <div class="plan-result" id="planResult">
+        <div class="section-head" style="margin-top:6px;"><h3>Your Plan for Today</h3><span class="badge badge-orange" id="planGoalBadge">Weight Loss</span></div>
+        <div id="mealCards"></div>
+
+        <div class="card" style="margin-top:6px;">
+          <h4 style="margin-bottom:16px;">Nutrition Summary</h4>
+          <div class="nutri-summary" id="nutriSummary"></div>
+          <hr class="div">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><p style="font-size:12px;color:var(--soft);">Estimated Cost</p><p style="font-family:'Poppins';font-weight:700;font-size:20px;" id="estCost">₹0</p></div>
+            <button class="btn btn-primary" onclick="orderCompleteMeal()">Order Complete Meal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESTAURANT DETAILS ================= -->
+  <section class="screen" id="screen-restaurant">
+    <div class="wrap">
+      <h2 class="section-title">Restaurants</h2>
+      <p class="section-sub">Explore nearby and popular restaurants.</p>
+      <div class="grid grid-3" id="restaurantDirectoryGrid"></div>
+
+      <div style="display:none;">
+      <div class="rest-banner">
+        <div class="rb-info">
+          <h2 id="rbName">Green Bowl Kitchen</h2>
+          <p style="color:#CBD5E1;font-size:13px;" id="rbSub">Salads · Grain Bowls · Wraps</p>
+          <p style="color:#94A3B8;font-size:12px;margin-top:3px;" id="rbAddress"></p>
+        </div>
+      </div>
+      <div class="rest-stats">
+        <div class="rstat" id="rbRating">⭐ 4.7 Rating</div>
+        <div class="rstat" id="rbEta">🛵 22–28 min</div>
+        <div class="rstat" id="rbDistance">📍 1.8 km away</div>
+        <div class="rstat" id="rbOpenStatus" style="display:none;"></div>
+      </div>
+      <div class="menu-tabs" id="menuTabs"></div>
+      <p id="menuEstimatedNote" style="display:none;font-size:12px;color:var(--soft);margin:-6px 0 14px;">🤖 Estimated menu based on cuisine type — actual dishes may vary. Call ahead to confirm.</p>
+      <div class="grid grid-3" id="restMenuGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOD DETAILS ================= -->
+  <section class="screen" id="screen-fooddetails">
+    <div class="wrap" style="max-width:720px;">
+      <div class="fd-hero" id="fdIcon">🥣</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div class="badge badge-orange" id="fdBadge">✦ AI Recommended</div>
+        <div class="badge" id="fdVegTag" style="display:none;"></div>
+      </div>
+      <h2 style="font-size:24px;margin-bottom:6px;" id="fdName">Quinoa Power Bowl</h2>
+      <p style="color:var(--soft);font-size:13.5px;margin-bottom:16px;" id="fdRest">Green Bowl Kitchen · Bowls</p>
+
+      <h4 style="font-size:14px;margin-bottom:8px;">Ingredients</h4>
+      <div class="ingredient-list" id="fdIngredients">
+        <span class="chip">Quinoa</span><span class="chip">Grilled Tofu</span><span class="chip">Avocado</span>
+        <span class="chip">Cherry Tomato</span><span class="chip">Chickpeas</span><span class="chip">Tahini Dressing</span>
+      </div>
+
+      <div class="card" style="margin:18px 0;">
+        <h4 style="margin-bottom:14px;">Nutrition</h4>
+        <div class="macro-row">
+          <div class="macro"><div class="num" id="fdCal">410</div><div class="lab">Calories</div></div>
+          <div class="macro"><div class="num" id="fdProtein">32g</div><div class="lab">Protein</div></div>
+          <div class="macro"><div class="num" id="fdCarbs">44g</div><div class="lab">Carbs</div></div>
+          <div class="macro"><div class="num" id="fdFat">14g</div><div class="lab">Fat</div></div>
+        </div>
+      </div>
+
+      <div class="allergy-warn" id="fdAllergyBox">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L2.6 17a1.7 1.7 0 0 0 1.5 2.5h15.8a1.7 1.7 0 0 0 1.5-2.5L13.7 3.9a1.7 1.7 0 0 0-3.4 0Z"/></svg>
+        <div><b style="font-size:13px;" id="fdAllergyTitle">Allergy Alert</b><p style="font-size:12px;color:var(--soft);margin-top:2px;" id="fdAllergyText">Detected from tahini dressing. Ask us to swap if you're allergic.</p></div>
+      </div>
+
+      <h4 style="font-size:14px;margin:20px 0 10px;">Reviews</h4>
+      <div class="review-item"><div class="stars">★★★★★</div><p style="font-size:13px;margin-top:4px;">Perfectly balanced, kept me full till dinner.</p></div>
+      <div class="review-item"><div class="stars">★★★★☆</div><p style="font-size:13px;margin-top:4px;">Great protein hit, dressing was a bit tangy.</p></div>
+
+      <button class="btn btn-primary btn-block" style="margin-top:20px;" id="fdAddBtn">Add to Cart · ₹220</button>
+    </div>
+  </section>
+
+  <!-- ================= CART ================= -->
+  <section class="screen" id="screen-cart">
+    <div class="wrap" style="max-width:640px;">
+      <h2 class="section-title">Your Cart</h2>
+      <p class="section-sub" id="cartCount">3 items in your cart</p>
+      <div class="card" id="cartItemsBox"></div>
+
+      <div class="coupon-row">
+        <input id="couponInput" placeholder="Enter coupon code (try SMART30)">
+        <button class="btn btn-secondary" onclick="applyCoupon()">Apply</button>
+      </div>
+
+      <div class="card">
+        <h4 style="margin-bottom:6px;font-size:14px;">Nutrition Summary</h4>
+        <div class="macro-row" style="margin-top:12px;" id="cartMacros"></div>
+        <hr class="div">
+        <div class="price-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+        <div class="price-row"><span>Delivery Fee</span><span id="cartDelivery">₹0</span></div>
+        <div class="price-row"><span>Discount</span><span id="cartDiscount" style="color:var(--primary-dark);">−₹0</span></div>
+        <div class="price-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:16px;" onclick="goTo('checkout')">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <!-- ================= CHECKOUT ================= -->
+  <section class="screen" id="screen-checkout">
+    <div class="wrap" style="max-width:640px;">
+      <h2 class="section-title">Checkout</h2>
+      <p class="section-sub">Estimated delivery in 28–34 min</p>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="checkout-step"><div class="num">1</div><div><h4 style="font-size:14px;">Delivery Address</h4><p style="font-size:12.5px;color:var(--soft);margin-top:2px;">204, Sunrise Apartments, Sector 21, Delhi</p></div></div>
+        <div class="checkout-step"><div class="num">2</div><div style="flex:1;"><h4 style="font-size:14px;margin-bottom:10px;">Payment Method</h4>
+          <div class="pay-option selected" onclick="selectPay(this)"><span>💳 UPI — GPay</span><span class="check">✓</span></div>
+          <div class="pay-option" onclick="selectPay(this)"><span>💰 Cash on Delivery</span><span class="check"></span></div>
+        </div></div>
+        <div class="checkout-step"><div class="num">3</div><div style="flex:1;"><h4 style="font-size:14px;margin-bottom:8px;">Delivery Instructions</h4>
+          <textarea placeholder="e.g. Leave at the door, ring the bell twice"></textarea>
+        </div></div>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <div><p style="font-size:12px;color:var(--soft);">Estimated Time</p><p style="font-weight:700;font-family:'Poppins';">28–34 minutes</p></div>
+        <div><p style="font-size:12px;color:var(--soft);">Total</p><p style="font-weight:700;font-family:'Poppins';font-size:18px;" id="checkoutTotal">₹0</p></div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="placeOrder()">Place Order</button>
+    </div>
+  </section>
+
+  <!-- ================= TRACKING ================= -->
+  <section class="screen" id="screen-tracking">
+    <div class="wrap" style="max-width:640px;">
+      <h2 class="section-title">Live Order Tracking</h2>
+      <p class="section-sub">Order #AM4821 · Green Bowl Kitchen</p>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="timeline" id="trackTimeline">
+          <div class="t-step done"><h4>Order Accepted</h4><p>Confirmed</p></div>
+          <div class="t-step done"><h4>Preparing</h4><p>In the kitchen</p></div>
+          <div class="t-step active"><h4>Cooking</h4><p>In progress</p></div>
+          <div class="t-step"><h4>Packing</h4><p>Pending</p></div>
+          <div class="t-step"><h4>Out for Delivery</h4><p>Pending</p></div>
+          <div class="t-step"><h4>Delivered</h4><p>Pending</p></div>
+        </div>
+      </div>
+      <div class="map-box">🗺️ Map preview</div>
+      <div class="card partner-card">
+        <div class="partner-avatar">RK</div>
+        <div style="flex:1;"><h4 style="font-size:14.5px;">Ravi Kumar</h4><p style="font-size:12px;color:var(--soft);">⭐ 4.9 · Bike · DL 4S AB 1234</p></div>
+        <button class="btn btn-secondary" style="padding:9px 16px;font-size:12.5px;" onclick="toast('Calling Ravi Kumar...')">Call</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NUTRITION DASHBOARD ================= -->
+  <section class="screen" id="screen-dashboard">
+    <div class="wrap">
+      <h2 class="section-title">Nutrition Dashboard</h2>
+      <p class="section-sub">Tuesday, 28 July</p>
+      <div class="grid grid-4">
+        <div class="card stat-card">
+          <div class="ring-wrap"><svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#F1F5F9" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#22C55E" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="66"/></svg>
+          <div class="ring-label"><div class="num">1720</div><div class="txt">/2100 kcal</div></div></div>
+          <div class="stat-title">Today's Calories</div>
+        </div>
+        <div class="card stat-card">
+          <div class="ring-wrap"><svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#F1F5F9" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#F97316" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="95"/></svg>
+          <div class="ring-label"><div class="num">88g</div><div class="txt">/120g Protein</div></div></div>
+          <div class="stat-title">Protein Tracker</div>
+        </div>
+        <div class="card stat-card">
+          <div class="ring-wrap"><svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#F1F5F9" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#38BDF8" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="48"/></svg>
+          <div class="ring-label"><div class="num">2.1L</div><div class="txt">/3L Water</div></div></div>
+          <div class="stat-title">Water Intake</div>
+        </div>
+        <div class="card stat-card">
+          <div class="ring-wrap"><svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#F1F5F9" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#16A34A" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="24"/></svg>
+          <div class="ring-label"><div class="num">90%</div><div class="txt">Goal</div></div></div>
+          <div class="stat-title">Goal Completion</div>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>Weekly Progress</h3></div>
+      <div class="card">
+        <div class="bars">
+          <div class="bar-col"><div class="bar" style="height:60%;"></div><span>Mon</span></div>
+          <div class="bar-col"><div class="bar" style="height:75%;"></div><span>Tue</span></div>
+          <div class="bar-col"><div class="bar" style="height:50%;"></div><span>Wed</span></div>
+          <div class="bar-col"><div class="bar" style="height:85%;"></div><span>Thu</span></div>
+          <div class="bar-col"><div class="bar" style="height:65%;"></div><span>Fri</span></div>
+          <div class="bar-col"><div class="bar" style="height:70%;"></div><span>Sat</span></div>
+          <div class="bar-col"><div class="bar today" style="height:82%;"></div><span>Today</span></div>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>Meal History</h3></div>
+      <div class="card">
+        <div class="history-item"><span>🥣 Quinoa Power Bowl · Lunch</span><span style="color:var(--soft);">410 kcal</span></div>
+        <div class="history-item"><span>🥑 Avocado Toast · Breakfast</span><span style="color:var(--soft);">290 kcal</span></div>
+        <div class="history-item"><span>🍲 Dal & Rice · Dinner</span><span style="color:var(--soft);">520 kcal</span></div>
+        <div class="history-item"><span>🥤 Protein Shake · Snack</span><span style="color:var(--soft);">180 kcal</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AI INSIGHTS ================= -->
+  <section class="screen" id="screen-insights">
+    <div class="wrap">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <div class="mitra-orb"><span class="core"></span></div>
+        <h2 class="section-title" style="margin:0;">AI Insights</h2>
+      </div>
+      <p class="section-sub">Mitra's daily read on how you're eating.</p>
+
+      <div class="card" style="margin-bottom:20px;background:linear-gradient(120deg,var(--primary-tint),#fff);">
+        <div class="badge badge-green" style="margin-bottom:10px;">Daily Suggestion</div>
+        <h3 style="font-size:16px;margin-bottom:6px;">You're 20g short on protein today</h3>
+        <p style="font-size:13px;color:var(--soft);">Add a bowl of curd or a boiled egg with dinner to close the gap without extra calories.</p>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom:24px;">
+        <div class="card score-gauge">
+          <div class="ring-wrap"><svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#F1F5F9" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#22C55E" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="43"/></svg><div class="ring-label"><div class="num">82</div><div class="txt">/100</div></div></div>
+          <div class="stat-title">Health Score</div>
+        </div>
+        <div class="card score-gauge">
+          <div class="ring-wrap"><svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#F1F5F9" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#F97316" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="71"/></svg><div class="ring-label"><div class="num">70</div><div class="txt">/100</div></div></div>
+          <div class="stat-title">Budget Score</div>
+        </div>
+        <div class="card score-gauge">
+          <div class="ring-wrap"><svg width="88" height="88"><circle cx="44" cy="44" r="38" stroke="#F1F5F9" stroke-width="8" fill="none"/><circle cx="44" cy="44" r="38" stroke="#0EA5E9" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="31"/></svg><div class="ring-label"><div class="num">87</div><div class="txt">/100</div></div></div>
+          <div class="stat-title">Eating Score</div>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>Healthy Alternatives</h3></div>
+      <div class="grid grid-2" style="margin-bottom:24px;">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><p style="font-size:13px;color:var(--soft);">Instead of Fried Rice</p><h4 style="font-size:14.5px;">Try Vegetable Fried Quinoa</h4></div>
+          <span class="badge badge-green">−180 kcal</span>
+        </div>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><p style="font-size:13px;color:var(--soft);">Instead of Cold Coffee</p><h4 style="font-size:14.5px;">Try Iced Green Tea</h4></div>
+          <span class="badge badge-green">−140 kcal</span>
+        </div>
+      </div>
+
+      <div class="section-head"><h3>Food History</h3></div>
+      <div class="card">
+        <div class="history-item"><span>This week</span><span style="color:var(--soft);">14 meals logged</span></div>
+        <div class="history-item"><span>Most eaten cuisine</span><span style="color:var(--soft);">North Indian</span></div>
+        <div class="history-item"><span>Avg. weekly spend</span><span style="color:var(--soft);">₹1,680</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section class="screen" id="screen-profile">
+    <div class="wrap" style="max-width:600px;">
+      <div class="profile-head">
+        <div class="profile-avatar">A</div>
+        <div>
+          <h2 style="font-size:19px;">Ayushi Sarkar</h2>
+          <p style="font-size:13px;color:var(--soft);">Weight Gain Goal · Member since 2026</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="stat-mini"><span class="k">Weight</span><span class="v">47 kg</span></div>
+        <div class="stat-mini"><span class="k">Height</span><span class="v">155 cm</span></div>
+        <div class="stat-mini"><span class="k">BMI</span><span class="v">19.56 · Normal</span></div>
+        <div class="stat-mini"><span class="k">Food Preference</span><span class="v">Vegetarian</span></div>
+        <div class="stat-mini"><span class="k">Allergies</span><span class="v">Sesame</span></div>
+      </div>
+
+      <div class="section-head"><h3>Saved Meals</h3></div>
+      <div class="grid grid-3" style="margin-bottom:24px;">
+        <div class="card" style="text-align:center;padding:16px;cursor:pointer;" onclick="openTrending(0)"><div style="font-size:26px;">🥣</div><p style="font-size:12px;font-weight:600;margin-top:6px;">Quinoa Bowl</p></div>
+        <div class="card" style="text-align:center;padding:16px;cursor:pointer;" onclick="openTrending(2)"><div style="font-size:26px;">🥑</div><p style="font-size:12px;font-weight:600;margin-top:6px;">Avocado Toast</p></div>
+        <div class="card" style="text-align:center;padding:16px;cursor:pointer;" onclick="openCustomFood({icon:'🍲',name:'Dal and Rice',restaurant:'Home Style',category:'Dinner',cal:520,protein:20,carbs:68,fat:12,cost:150,badge:'Popular',ingredients:['Yellow Dal','Basmati Rice','Ghee Tadka','Cumin','Turmeric']})"><div style="font-size:26px;">🍲</div><p style="font-size:12px;font-weight:600;margin-top:6px;">Dal & Rice</p></div>
+      </div>
+
+      <div class="section-head"><h3>Order History</h3></div>
+      <div class="card" style="margin-bottom:20px;">
+        <div class="history-item" style="cursor:pointer;" onclick="toast('Reordering from Green Bowl Kitchen')"><span>Green Bowl Kitchen · 3 items</span><span style="color:var(--soft);">₹555</span></div>
+        <div class="history-item" style="cursor:pointer;" onclick="toast('Reordering from Dal Chawal Co.')"><span>Dal Chawal Co. · 2 items</span><span style="color:var(--soft);">₹340</span></div>
+        <div class="history-item" style="cursor:pointer;" onclick="toast('Reordering from Umami Sushi Bar')"><span>Umami Sushi Bar · 1 item</span><span style="color:var(--soft);">₹350</span></div>
+      </div>
+
+      <button class="btn btn-ghost btn-block" onclick="goTo('splash')">Log Out</button>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section class="screen" id="screen-admin">
+    <div class="wrap">
+      <h2 class="section-title">Admin Dashboard</h2>
+      <p class="section-sub">Overview · Last 30 days</p>
+
+      <div class="grid grid-4" style="margin-bottom:24px;">
+        <div class="card admin-stat"><div><p style="font-size:12px;color:var(--soft);">Revenue</p><div class="val">₹4.2L</div><div class="trend-up">↑ 12.4%</div></div><div class="admin-icon" style="background:var(--primary-tint);">💰</div></div>
+        <div class="card admin-stat"><div><p style="font-size:12px;color:var(--soft);">Users</p><div class="val">18,204</div><div class="trend-up">↑ 8.1%</div></div><div class="admin-icon" style="background:var(--secondary-tint);">👥</div></div>
+        <div class="card admin-stat"><div><p style="font-size:12px;color:var(--soft);">Restaurants</p><div class="val">312</div><div class="trend-up">↑ 3.6%</div></div><div class="admin-icon" style="background:#DBEAFE;">🏬</div></div>
+        <div class="card admin-stat"><div><p style="font-size:12px;color:var(--soft);">Orders</p><div class="val">9,481</div><div class="trend-up">↑ 15.2%</div></div><div class="admin-icon" style="background:#FCE7F3;">📦</div></div>
+      </div>
+
+      <div class="section-head"><h3>Revenue Trend</h3></div>
+      <div class="card" style="margin-bottom:24px;">
+        <div class="bars">
+          <div class="bar-col"><div class="bar" style="height:40%;"></div><span>Wk1</span></div>
+          <div class="bar-col"><div class="bar" style="height:55%;"></div><span>Wk2</span></div>
+          <div class="bar-col"><div class="bar" style="height:48%;"></div><span>Wk3</span></div>
+          <div class="bar-col"><div class="bar today" style="height:78%;"></div><span>Wk4</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h4 style="font-size:14.5px;margin-bottom:12px;">Active Coupons</h4>
+          <table>
+            <tr><th>Code</th><th>Discount</th><th>Used</th></tr>
+            <tr><td>SMART30</td><td>30%</td><td>1,204</td></tr>
+            <tr><td>FIRSTMEAL</td><td>₹100</td><td>842</td></tr>
+            <tr><td>HEALTHY10</td><td>10%</td><td>2,310</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h4 style="font-size:14.5px;margin-bottom:10px;">Recent Activity</h4>
+          <div class="act-item"><div class="act-dot"></div><span>New restaurant "Sprout Kitchen" onboarded</span></div>
+          <div class="act-item"><div class="act-dot" style="background:var(--secondary);"></div><span>Coupon SMART30 crossed 1,000 uses</span></div>
+          <div class="act-item"><div class="act-dot"></div><span>9,481st order milestone reached</span></div>
+          <div class="act-item"><div class="act-dot" style="background:var(--secondary);"></div><span>AI Meal Planner engagement up 22%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Navigation ---------- */
+function goTo(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active', p.dataset.screen===name));
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.toggle('active', b.dataset.screen===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='tracking') startTracking();
+  if(name==='restaurant' && typeof RESTAURANTS !== 'undefined') renderRestaurantDirectory(RESTAURANTS);
+}
+document.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>goTo(p.dataset.screen)));
+
+/* ---------- Login validation ---------- */
+function showFieldError(inputId, errorId, message){
+  document.getElementById(inputId).classList.add('invalid');
+  const el = document.getElementById(errorId);
+  el.textContent = message;
+  el.classList.add('show');
+}
+function clearFieldError(inputId){
+  document.getElementById(inputId).classList.remove('invalid');
+  const el = document.getElementById(inputId+'Error');
+  if(el){ el.textContent=''; el.classList.remove('show'); }
+}
+function isValidEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+function handleLogin(){
+  const emailEl = document.getElementById('loginEmail');
+  const passEl = document.getElementById('loginPassword');
+  const email = emailEl.value.trim();
+  const password = passEl.value;
+  clearFieldError('loginEmail');
+  clearFieldError('loginPassword');
+
+  let hasError = false;
+  if(!email){
+    showFieldError('loginEmail','loginEmailError','Email is required');
+    hasError = true;
+  } else if(!isValidEmail(email)){
+    showFieldError('loginEmail','loginEmailError','Enter a valid email address');
+    hasError = true;
+  }
+  if(!password){
+    showFieldError('loginPassword','loginPasswordError','Password is required');
+    hasError = true;
+  } else if(password.length < 6){
+    showFieldError('loginPassword','loginPasswordError','Password must be at least 6 characters');
+    hasError = true;
+  }
+
+  if(hasError){
+    toast('Please fix the highlighted fields');
+    return;
+  }
+  toast('Logged in successfully ✓');
+  goTo('home');
+}
+
+/* ---------- Category filter (Home) ---------- */
+const CATEGORY_KEYWORDS = {
+  Healthy:['healthy','salad','bowl','tofu','quinoa','low carb'],
+  Indian:['indian','dal','north indian','curry','thali','biryani'],
+  Asian:['japanese','asian','sushi','ramen','thai','chinese','noodle'],
+  Italian:['italian','pizza','pasta'],
+  Drinks:['beverage','cafe','juice','drink','tea','coffee'],
+  Dessert:['dessert','bakery','sweet','cake']
+};
+let activeCategory = 'All';
+function selectCategory(el,name){
+  document.querySelectorAll('.cat-item').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  activeCategory = name;
+  applyNearbyFilter();
+  document.getElementById('nearbyGrid').scrollIntoView({behavior:'smooth', block:'center'});
+  toast('Showing '+name+' picks near you');
+}
+
+function applyNearbyFilter(){
+  if(activeCategory==='All'){
+    renderNearbyGrid(RESTAURANTS);
+    return;
+  }
+  const keywords = CATEGORY_KEYWORDS[activeCategory] || [activeCategory.toLowerCase()];
+  let filtered = RESTAURANTS.filter(r=>{
+    const hay = ((r.cuisine||'')+' '+(r.name||'')+' '+(r.badge||'')).toLowerCase();
+    return keywords.some(k=>hay.indexOf(k)>-1);
+  });
+  if(filtered.length===0) filtered = RESTAURANTS; // never show a dead end
+  renderNearbyGrid(filtered);
+}
+
+/* ---------- Toast ---------- */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* ---------- Goal cards ---------- */
+document.querySelectorAll('.goal-card').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.goal-card').forEach(x=>x.classList.remove('selected'));
+    c.classList.add('selected');
+  });
+});
+
+/* ---------- Allergy chips (multi-select, "None" exclusive) ---------- */
+document.querySelectorAll('#allergyChips .chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    if(c.dataset.allergy==='None'){
+      document.querySelectorAll('#allergyChips .chip').forEach(x=>x.classList.remove('selected'));
+      c.classList.add('selected');
+    }else{
+      document.querySelector('#allergyChips .chip[data-allergy="None"]').classList.remove('selected');
+      c.classList.toggle('selected');
+    }
+  });
+});
+
+/* ---------- Preference chips (single select) ---------- */
+document.querySelectorAll('#prefChips .chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#prefChips .chip').forEach(x=>x.classList.remove('selected'));
+    c.classList.add('selected');
+  });
+});
+
+/* =====================================================
+   RESTAURANTS + MENUS
+===================================================== */
+let currentRestaurantIndex = 0;
+let DISPLAYED_RESTAURANTS = [];
+let RESTAURANTS = [
+  {name:'Green Bowl Kitchen', cuisine:'Salads · Bowls · Wraps', rating:4.7, eta:'22–28 min', distance:'1.8 km away', icon:'🥙', badge:'Healthy',
+   menu:[
+    {icon:'🥣',name:'Quinoa Power Bowl',category:'Bowls',cal:410,protein:32,carbs:44,fat:14,cost:220,badge:'AI Recommended',veg:true,ingredients:['Quinoa','Grilled Tofu','Avocado','Cherry Tomato','Chickpeas','Tahini Dressing'],allergy:'Contains Sesame — from tahini dressing.'},
+    {icon:'🥗',name:'Mediterranean Salad',category:'Salads',cal:320,protein:18,carbs:26,fat:12,cost:190,badge:'Healthy',veg:true,ingredients:['Mixed Greens','Feta','Olives','Cucumber','Olive Oil Dressing'],allergy:'Contains Dairy — from feta.'},
+    {icon:'🌯',name:'Paneer Tikka Wrap',category:'Wraps',cal:460,protein:24,carbs:48,fat:16,cost:210,badge:'High Protein',veg:true,ingredients:['Paneer','Whole Wheat Wrap','Onion','Mint Chutney','Bell Pepper'],allergy:'Contains Dairy and Gluten.'},
+    {icon:'🥤',name:'Cold-Pressed Juice',category:'Beverages',cal:90,protein:1,carbs:20,fat:0,cost:80,badge:'Vitamin C',veg:true,ingredients:['Orange','Carrot','Ginger'],allergy:null}
+   ]},
+  {name:'Dal Chawal Co.', cuisine:'North Indian · Home style', rating:4.5, eta:'26–32 min', distance:'2.4 km away', icon:'🍲', badge:'AI Recommended',
+   menu:[
+    {icon:'🍛',name:'Dal Chawal Bowl',category:'Bowls',cal:480,protein:16,carbs:78,fat:8,cost:150,badge:'Comfort Food',veg:true,ingredients:['Yellow Dal','Steamed Rice','Ghee Tadka','Papad'],allergy:'Contains Dairy — from ghee.'},
+    {icon:'🥒',name:'Kachumber Salad',category:'Salads',cal:120,protein:4,carbs:18,fat:3,cost:90,badge:'Light',veg:true,ingredients:['Cucumber','Tomato','Onion','Lemon','Chaat Masala'],allergy:null},
+    {icon:'🌯',name:'Roti Sabzi Wrap',category:'Wraps',cal:380,protein:12,carbs:52,fat:12,cost:130,badge:'Home Style',veg:true,ingredients:['Whole Wheat Roti','Mixed Vegetable Sabzi','Pickle'],allergy:'Contains Gluten.'},
+    {icon:'🥛',name:'Masala Chaas',category:'Beverages',cal:80,protein:3,carbs:8,fat:3,cost:60,badge:'Probiotic',veg:true,ingredients:['Buttermilk','Cumin','Mint','Ginger'],allergy:'Contains Dairy.'}
+   ]},
+  {name:'Umami Sushi Bar', cuisine:'Japanese · Low carb', rating:4.8, eta:'28–34 min', distance:'3.1 km away', icon:'🍣', badge:'Healthy',
+   menu:[
+    {icon:'🍣',name:'Salmon Sushi Bowl',category:'Bowls',cal:420,protein:30,carbs:38,fat:14,cost:340,badge:'AI Recommended',veg:false,ingredients:['Salmon','Sushi Rice','Avocado','Edamame','Nori'],allergy:'Contains Fish and Soy.'},
+    {icon:'🥬',name:'Seaweed Salad',category:'Salads',cal:150,protein:6,carbs:14,fat:8,cost:180,badge:'Low Carb',veg:true,ingredients:['Wakame','Sesame Oil','Sesame Seeds','Chili'],allergy:'Contains Sesame.'},
+    {icon:'🍙',name:'Tempura Roll',category:'Wraps',cal:390,protein:14,carbs:46,fat:16,cost:260,badge:'Crispy',veg:false,ingredients:['Shrimp Tempura','Sushi Rice','Nori','Spicy Mayo'],allergy:'Contains Shellfish, Egg and Gluten.'},
+    {icon:'🍵',name:'Iced Matcha',category:'Beverages',cal:110,protein:2,carbs:18,fat:2,cost:150,badge:'Antioxidant',veg:true,ingredients:['Matcha','Milk','Honey'],allergy:'Contains Dairy.'}
+   ]}
+];
+DISPLAYED_RESTAURANTS = RESTAURANTS;
+
+function openRestaurant(i){
+  const r = DISPLAYED_RESTAURANTS[i];
+  currentRestaurantIndex = RESTAURANTS.indexOf(r);
+  if(currentRestaurantIndex === -1){ RESTAURANTS.push(r); currentRestaurantIndex = RESTAURANTS.length-1; }
+  showRestaurant(r);
+}
+
+function showRestaurant(r){
+  document.getElementById('rbName').textContent = r.name;
+  document.getElementById('rbSub').textContent = r.cuisine;
+  document.getElementById('rbRating').textContent = '⭐ '+(r.rating||'New')+' Rating';
+  document.getElementById('rbEta').textContent = '🛵 '+(r.eta||'—');
+  document.getElementById('rbDistance').textContent = '📍 '+(r.distance||'Distance unavailable');
+
+  // Address (only present for restaurants sourced from OpenStreetMap)
+  document.getElementById('rbAddress').textContent = r.address || '';
+
+  // Open/Closed status badge (only shown when we actually know it)
+  const openEl = document.getElementById('rbOpenStatus');
+  if(r.openNow===true){ openEl.style.display='flex'; openEl.textContent='🟢 Open now'; openEl.style.color='var(--primary-dark)'; }
+  else if(r.openNow===false){ openEl.style.display='flex'; openEl.textContent='🔴 Closed now'; openEl.style.color=''; }
+  else { openEl.style.display='none'; }
+
+  const noteEl = document.getElementById('menuEstimatedNote');
+  const tabsEl = document.getElementById('menuTabs');
+
+  if(r.menu && r.menu.length){
+    // Build tabs from THIS restaurant's actual menu categories, so
+    // "All"/"Bowls"/"Burgers"/etc. always match real items — instead of
+    // a fixed set that only fit the original curated restaurants.
+    const categories = ['All', ...new Set(r.menu.map(m=>m.category).filter(Boolean))];
+    tabsEl.style.display = 'flex';
+    tabsEl.innerHTML = categories.map((cat,i)=>
+      `<button class="chip${i===0?' selected':''}" data-cat="${cat}" onclick="filterMenu(this)">${cat}</button>`
+    ).join('');
+    noteEl.style.display = r.menuIsEstimated ? 'block' : 'none';
+    renderMenu(r.menu, 'All');
+  } else {
+    // Safety net for the rare case no menu (known or generic) resolved
+    tabsEl.style.display='none';
+    noteEl.style.display='none';
+    renderMenuComingSoon();
+  }
+  goTo('restaurant');
+}
+
+let CURRENT_MENU_ITEMS = [];
+
+/* Small reusable veg/non-veg tag builder used by both the menu grid and food details */
+function vegTagHTML(veg){
+  if(veg===undefined || veg===null) return '';
+  return veg
+    ? '<span class="badge badge-green">🟢 Veg</span>'
+    : '<span class="badge badge-orange">🔴 Non-Veg</span>';
+}
+
+function renderMenu(menu, cat){
+  const grid = document.getElementById('restMenuGrid');
+  const items = cat==='All' ? menu : menu.filter(m=>m.category===cat);
+  CURRENT_MENU_ITEMS = items;
+  grid.innerHTML = items.map((m,idx)=>`
+    <div class="card food-card" style="cursor:pointer;" onclick="showFoodDetailsByIndex(${idx})">
+      <div class="img">${m.icon||'🍽️'}<div class="badges">${!m.allergy?'<span class="badge badge-green">Healthy</span>':''}${m.badge && m.badge.indexOf('AI')>-1?'<span class="badge badge-orange">AI Rec</span>':''}</div></div>
+      <div class="body"><h4>${m.name}</h4><p style="font-size:12px;color:var(--soft);">${m.protein}g protein · ${m.cal} kcal</p>
+      <div class="meta"><span>${vegTagHTML(m.veg)||m.badge||''}</span><span class="price">₹${m.cost}</span></div></div>
+    </div>`).join('');
+}
+
+/* Requirement 8: graceful placeholder when a restaurant isn't in our local menu database */
+function renderMenuComingSoon(){
+  CURRENT_MENU_ITEMS = [];
+  const grid = document.getElementById('restMenuGrid');
+  grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 20px;">
+    <div style="font-size:34px;margin-bottom:10px;">🍽️</div>
+    <h4 style="margin-bottom:6px;">Menu Coming Soon</h4>
+    <p style="color:var(--soft);font-size:13px;max-width:320px;margin:0 auto;">We don't have a digital menu for this restaurant yet — check back soon or call ahead to ask about their dishes.</p>
+  </div>`;
+}
+
+function filterMenu(btn){
+  document.querySelectorAll('#menuTabs .chip').forEach(c=>c.classList.remove('selected'));
+  btn.classList.add('selected');
+  const r = RESTAURANTS[currentRestaurantIndex];
+  renderMenu(r.menu, btn.dataset.cat);
+}
+
+function showFoodDetailsByIndex(idx){
+  const m = CURRENT_MENU_ITEMS[idx];
+  showFoodDetails(Object.assign({}, m, {restaurant: RESTAURANTS[currentRestaurantIndex].name}));
+}
+
+/* ---------- Food details (generic renderer) ---------- */
+function showFoodDetails(item){
+  document.getElementById('fdIcon').textContent = item.icon || '🍽️';
+  document.getElementById('fdBadge').textContent = item.badge || 'Popular';
+  const vegTagEl = document.getElementById('fdVegTag');
+  if(item.veg===undefined || item.veg===null){
+    vegTagEl.style.display='none';
+  } else {
+    vegTagEl.style.display='inline-flex';
+    vegTagEl.className = 'badge ' + (item.veg ? 'badge-green' : 'badge-orange');
+    vegTagEl.textContent = item.veg ? '🟢 Veg' : '🔴 Non-Veg';
+  }
+  document.getElementById('fdName').textContent = item.name;
+  document.getElementById('fdRest').textContent = (item.restaurant || 'AnnMitra Kitchen') + (item.category ? (' · '+item.category) : '');
+  document.getElementById('fdIngredients').innerHTML = (item.ingredients || ['Fresh Vegetables','House Spices','Herbs']).map(x=>'<span class="chip">'+x+'</span>').join('');
+  document.getElementById('fdCal').textContent = item.cal;
+  document.getElementById('fdProtein').textContent = item.protein+'g';
+  document.getElementById('fdCarbs').textContent = (item.carbs!==undefined ? item.carbs : '—')+(item.carbs!==undefined?'g':'');
+  document.getElementById('fdFat').textContent = (item.fat!==undefined ? item.fat : '—')+(item.fat!==undefined?'g':'');
+  const abox = document.getElementById('fdAllergyBox');
+  if(item.allergy){
+    abox.style.display='flex';
+    document.getElementById('fdAllergyText').textContent = item.allergy;
+  } else {
+    abox.style.display='none';
+  }
+  const btn = document.getElementById('fdAddBtn');
+  btn.textContent = 'Add to Cart · ₹'+item.cost;
+  btn.onclick = function(){ addToCart(item); };
+  goTo('fooddetails');
+}
+
+const TRENDING_FOODS = [
+  {icon:'🥣',name:'Quinoa Power Bowl',restaurant:'Green Bowl Kitchen',category:'Bowls',cal:410,protein:32,carbs:44,fat:14,cost:220,badge:'AI Recommended',ingredients:['Quinoa','Grilled Tofu','Avocado','Cherry Tomato','Chickpeas','Tahini Dressing'],allergy:'Contains Sesame — from tahini dressing.'},
+  {icon:'🍗',name:'Grilled Chicken Bowl',restaurant:'Green Bowl Kitchen',category:'Bowls',cal:380,protein:38,carbs:22,fat:12,cost:260,badge:'High Protein',ingredients:['Grilled Chicken','Brown Rice','Broccoli','Bell Pepper','Lemon Dressing'],allergy:null},
+  {icon:'🥑',name:'Avocado Toast',restaurant:'Sprout Kitchen',category:'Breakfast',cal:290,protein:9,carbs:30,fat:16,cost:190,badge:'Healthy',ingredients:['Sourdough','Avocado','Cherry Tomato','Chili Flakes','Olive Oil'],allergy:'Contains Gluten — from sourdough bread.'},
+  {icon:'🍜',name:'Miso Ramen',restaurant:'Umami Sushi Bar',category:'Noodles',cal:450,protein:18,carbs:56,fat:14,cost:240,badge:'Trending',ingredients:['Ramen Noodles','Miso Broth','Soft Egg','Scallion','Nori'],allergy:'Contains Soy and Gluten.'}
+];
+function openTrending(i){ showFoodDetails(TRENDING_FOODS[i]); }
+function openCustomFood(obj){ showFoodDetails(obj); }
+
+/* =====================================================
+   CART
+===================================================== */
+let CART = [
+  {icon:'🥣',name:'Quinoa Power Bowl',desc:'410 kcal · 32g protein',qty:1,price:220,cal:410,protein:32},
+  {icon:'🥗',name:'Mediterranean Salad',desc:'320 kcal · 18g protein',qty:1,price:190,cal:320,protein:18},
+  {icon:'🥤',name:'Cold-Pressed Juice',desc:'90 kcal · Vitamin C',qty:2,price:80,cal:90,protein:1}
+];
+let couponPct = 0, couponFlat = 0;
+
+function addToCart(item){
+  const existing = CART.find(c=>c.name===item.name);
+  if(existing){ existing.qty++; }
+  else{
+    CART.push({icon:item.icon||'🍽️', name:item.name, desc:item.cal+' kcal · '+item.protein+'g protein', qty:1, price:item.cost, cal:item.cal, protein:item.protein});
+  }
+  renderCart();
+  toast(item.name+' added to cart');
+}
+
+function changeQty(i, delta){
+  CART[i].qty += delta;
+  if(CART[i].qty <= 0) CART.splice(i,1);
+  renderCart();
+}
+
+function renderCart(){
+  const box = document.getElementById('cartItemsBox');
+  if(!box) return;
+  if(CART.length===0){
+    box.innerHTML = '<p style="color:var(--soft);font-size:13px;padding:10px 0;">Your cart is empty — add a meal to get started.</p>';
+  } else {
+    box.innerHTML = CART.map((c,i)=>`
+      <div class="cart-item">
+        <div class="ci-img">${c.icon}</div>
+        <div style="flex:1;"><h4 style="font-size:14px;">${c.name}</h4><p style="font-size:12px;color:var(--soft);">${c.desc}</p></div>
+        <div class="qty-ctrl"><button onclick="changeQty(${i},-1)">−</button><span>${c.qty}</span><button onclick="changeQty(${i},1)">+</button></div>
+        <div class="price" style="font-family:'Poppins';font-weight:700;">₹${c.price*c.qty}</div>
+      </div>`).join('');
+  }
+  const totalItems = CART.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cartCount').textContent = totalItems+' item'+(totalItems===1?'':'s')+' in your cart';
+  const totals = CART.reduce((a,c)=>({cal:a.cal+c.cal*c.qty, protein:a.protein+c.protein*c.qty, sub:a.sub+c.price*c.qty}), {cal:0,protein:0,sub:0});
+  document.getElementById('cartMacros').innerHTML = `
+    <div class="macro"><div class="num">${totals.cal}</div><div class="lab">Calories</div></div>
+    <div class="macro"><div class="num">${totals.protein}g</div><div class="lab">Protein</div></div>`;
+  const delivery = CART.length ? 25 : 0;
+  let discount = Math.round(totals.sub*couponPct) + (CART.length ? couponFlat : 0);
+  discount = Math.min(discount, totals.sub);
+  const total = Math.max(0, totals.sub + delivery - discount);
+  document.getElementById('cartSubtotal').textContent = '₹'+totals.sub;
+  document.getElementById('cartDelivery').textContent = '₹'+delivery;
+  document.getElementById('cartDiscount').textContent = '−₹'+discount;
+  document.getElementById('cartTotal').textContent = '₹'+total;
+  const ct = document.getElementById('checkoutTotal');
+  if(ct) ct.textContent = '₹'+total;
+}
+
+function applyCoupon(){
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const codes = {SMART30:{pct:0.30}, HEALTHY10:{pct:0.10}, FIRSTMEAL:{flat:100}};
+  if(codes[code]){
+    couponPct = codes[code].pct || 0;
+    couponFlat = codes[code].flat || 0;
+    renderCart();
+    toast('Coupon '+code+' applied');
+  } else {
+    toast('Invalid coupon code');
+  }
+}
+
+/* ---------- Checkout ---------- */
+function selectPay(el){
+  document.querySelectorAll('.pay-option').forEach(p=>{p.classList.remove('selected'); p.querySelector('.check').textContent='';});
+  el.classList.add('selected');
+  el.querySelector('.check').textContent='✓';
+}
+function placeOrder(){
+  toast('Order placed — tracking it for you');
+  setTimeout(()=>goTo('tracking'), 400);
+}
+
+/* ---------- Live order tracking ---------- */
+function startTracking(){
+  const steps = document.querySelectorAll('#trackTimeline .t-step');
+  let cur = 2;
+  steps.forEach((s,i)=>{ s.classList.remove('active'); s.classList.toggle('done', i<cur); });
+  steps[cur].classList.add('active');
+  clearInterval(window._trackInt);
+  window._trackInt = setInterval(()=>{
+    steps[cur].classList.remove('active');
+    steps[cur].classList.add('done');
+    cur++;
+    if(cur < steps.length){
+      steps[cur].classList.add('active');
+    }
+    if(cur >= steps.length-1){
+      clearInterval(window._trackInt);
+      if(cur===steps.length-1){
+        setTimeout(()=>{ steps[cur].classList.remove('active'); steps[cur].classList.add('done'); toast('Order delivered — enjoy your meal'); }, 3200);
+      }
+    }
+  }, 3200);
+}
+
+/* =====================================================
+   LOCATION-BASED NEARBY RESTAURANTS (OpenStreetMap + Overpass API — free, no key)
+   -----------------------------------------------------
+   DISTANCE HELPER — reused everywhere we need km-between-two-points
+===================================================== */
+function haversine(lat1,lon1,lat2,lon2){
+  const R=6371, toRad=d=>d*Math.PI/180;
+  const dLat=toRad(lat2-lat1), dLon=toRad(lon2-lon1);
+  const a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function getIconForCuisine(cuisineStr, amenityType){
+  const cuisine = (cuisineStr || '').toLowerCase();
+  const amenity = (amenityType || '').toLowerCase();
+  if(/cafe|coffee|tea/.test(cuisine) || amenity === 'cafe') return '☕';
+  if(/burger|hamburger|beef/.test(cuisine) || amenity === 'fast_food') return '🍔';
+  if(/pizza/.test(cuisine)) return '🍕';
+  if(/sushi|japanese/.test(cuisine)) return '🍣';
+  if(/ramen|noodle|chinese|thai|asian|viet/.test(cuisine)) return '🍜';
+  if(/indian|punjabi|mughlai|tandoor|curry|dal|biryani/.test(cuisine)) return '🍛';
+  if(/italian|pasta/.test(cuisine)) return '🍝';
+  if(/mexican|taco|burrito/.test(cuisine)) return '🌮';
+  if(/sandwich|sub|wrap|kebab/.test(cuisine)) return '🥙';
+  if(/vegetarian|vegan|salad|healthy/.test(cuisine)) return '🥗';
+  return amenity === 'restaurant' ? '🍽️' : '🍲';
+}
+const NEARBY_RADIUS_METERS = 5000; // Requirement: restaurants within 5 km
+
+/* =====================================================
+   LOCAL MENU DATABASE (Requirement 8)
+   -----------------------------------------------------
+   Google Places does not return menu data, and neither does
+   OpenStreetMap, so real-world menus for common restaurant brands
+   are kept here. When a restaurant fetched from OpenStreetMap matches
+   one of these keys
+   (by name, case-insensitive), we attach its menu. Anything
+   that doesn't match falls back to "Menu Coming Soon".
+   Add more brands/keys any time — no other code changes needed.
+===================================================== */
+const MENU_DATABASE = {
+  "domino's": [
+    {icon:'🍕',name:'Margherita Pizza (Medium)',category:'Pizza',cal:680,protein:24,cost:249,veg:true,badge:'Popular'},
+    {icon:'🍕',name:'Peppy Paneer Pizza (Medium)',category:'Pizza',cal:760,protein:28,cost:299,veg:true,badge:'Popular'},
+    {icon:'🍕',name:'Chicken Pepperoni Pizza (Medium)',category:'Pizza',cal:820,protein:34,cost:349,veg:false,badge:'Popular'},
+    {icon:'🥖',name:'Garlic Breadsticks',category:'Sides',cal:320,protein:8,cost:129,veg:true,badge:null}
+  ],
+  "mcdonald's": [
+    {icon:'🍔',name:'McAloo Tikki Burger',category:'Burgers',cal:340,protein:8,cost:59,veg:true,badge:'Popular'},
+    {icon:'🍔',name:'McChicken Burger',category:'Burgers',cal:400,protein:16,cost:129,veg:false,badge:'Popular'},
+    {icon:'🍟',name:'French Fries (Medium)',category:'Sides',cal:330,protein:4,cost:99,veg:true,badge:null},
+    {icon:'🥤',name:'Soft Drink (Medium)',category:'Beverages',cal:150,protein:0,cost:75,veg:true,badge:null}
+  ],
+  'kfc': [
+    {icon:'🍗',name:'Hot & Crispy Chicken (1 pc)',category:'Chicken',cal:290,protein:19,cost:99,veg:false,badge:'Popular'},
+    {icon:'🍗',name:'Zinger Burger',category:'Burgers',cal:450,protein:22,cost:189,veg:false,badge:'AI Recommended'},
+    {icon:'🍚',name:'Rice Bowlz',category:'Bowls',cal:410,protein:18,cost:169,veg:false,badge:null},
+    {icon:'🥤',name:'Pepsi (Regular)',category:'Beverages',cal:150,protein:0,cost:70,veg:true,badge:null}
+  ],
+  'burger king': [
+    {icon:'🍔',name:'Veg Whopper',category:'Burgers',cal:520,protein:12,cost:199,veg:true,badge:'Popular'},
+    {icon:'🍔',name:'Chicken Whopper',category:'Burgers',cal:640,protein:28,cost:239,veg:false,badge:'Popular'},
+    {icon:'🍟',name:'Crispy Fries',category:'Sides',cal:340,protein:4,cost:99,veg:true,badge:null}
+  ],
+  'pizza hut': [
+    {icon:'🍕',name:'Veggie Supreme (Medium)',category:'Pizza',cal:700,protein:22,cost:279,veg:true,badge:'Popular'},
+    {icon:'🍕',name:'Chicken Supreme (Medium)',category:'Pizza',cal:790,protein:30,cost:349,veg:false,badge:'Popular'},
+    {icon:'🥗',name:'Garden Fresh Salad',category:'Salads',cal:180,protein:6,cost:149,veg:true,badge:'Healthy'}
+  ],
+  'subway': [
+    {icon:'🥪',name:'Veggie Delite (6-inch)',category:'Sandwiches',cal:280,protein:10,cost:169,veg:true,badge:'Healthy'},
+    {icon:'🥪',name:'Chicken Teriyaki (6-inch)',category:'Sandwiches',cal:370,protein:24,cost:239,veg:false,badge:'High Protein'},
+    {icon:'🥗',name:'Veg Salad Bowl',category:'Salads',cal:190,protein:8,cost:189,veg:true,badge:'Healthy'}
+  ],
+  'starbucks': [
+    {icon:'☕',name:'Caffe Latte (Tall)',category:'Beverages',cal:190,protein:10,cost:270,veg:true,badge:null},
+    {icon:'☕',name:'Cappuccino (Tall)',category:'Beverages',cal:120,protein:8,cost:250,veg:true,badge:null},
+    {icon:'🥐',name:'Butter Croissant',category:'Bakery',cal:340,protein:6,cost:210,veg:true,badge:null}
+  ],
+  "haldiram's": [
+    {icon:'🍛',name:'Chole Bhature',category:'Meals',cal:620,protein:16,cost:150,veg:true,badge:'Popular'},
+    {icon:'🥘',name:'Raj Kachori',category:'Snacks',cal:380,protein:9,cost:110,veg:true,badge:'Popular'},
+    {icon:'🍬',name:'Rasgulla (2 pc)',category:'Desserts',cal:230,protein:4,cost:80,veg:true,badge:null}
+  ],
+  'barbeque nation': [
+    {icon:'🍢',name:'Paneer Tikka Skewers',category:'Starters',cal:340,protein:22,cost:0,veg:true,badge:'Buffet Item'},
+    {icon:'🍗',name:'Chicken Tangdi Kebab',category:'Starters',cal:380,protein:30,cost:0,veg:false,badge:'Buffet Item'},
+    {icon:'🍮',name:'Live Dessert Counter',category:'Desserts',cal:300,protein:4,cost:0,veg:true,badge:'Buffet Item'}
+  ],
+  'cafe coffee day': [
+    {icon:'☕',name:'Cappuccino (Regular)',category:'Beverages',cal:110,protein:6,cost:130,veg:true,badge:null},
+    {icon:'🥪',name:'Grilled Sandwich',category:'Snacks',cal:310,protein:9,cost:150,veg:true,badge:null}
+  ],
+  'wow momo': [
+    {icon:'🥟',name:'Veg Steam Momo',category:'Momos',cal:260,protein:8,cost:110,veg:true,badge:'Popular'},
+    {icon:'🥟',name:'Chicken Steam Momo',category:'Momos',cal:300,protein:16,cost:140,veg:false,badge:'Popular'}
+  ]
+};
+
+/* Case-insensitive, substring-based lookup so "Domino's Pizza - Sector 21"
+   still matches the "domino's" key above. Returns null when the brand
+   isn't in our curated database (caller then falls back to a generic
+   cuisine-based menu — see pickGenericMenu below). */
+function lookupMenuForRestaurant(name){
+  const hay = (name||'').toLowerCase();
+  for(const key in MENU_DATABASE){
+    if(hay.indexOf(key.toLowerCase())>-1) return MENU_DATABASE[key];
+  }
+  return null;
+}
+
+/* =====================================================
+   GENERIC CUISINE-BASED MENUS
+   -----------------------------------------------------
+   OpenStreetMap only rarely tells us cuisine (via the "cuisine" tag)
+   and never gives real menu items. So that EVERY nearby restaurant
+   shows something useful (not just recognised chains), we pick a
+   representative sample menu based on cuisine/type. These are clearly
+   marked "Estimated menu" in the UI — they're a helpful placeholder,
+   not scraped from the actual restaurant.
+===================================================== */
+const GENERIC_MENU_TEMPLATES = {
+  indian: [
+    {icon:'🍛',name:'Butter Chicken',category:'Mains',cal:490,protein:28,cost:280,veg:false,badge:'Popular'},
+    {icon:'🥘',name:'Paneer Tikka',category:'Starters',cal:320,protein:20,cost:220,veg:true,badge:'Popular'},
+    {icon:'🍲',name:'Dal Makhani',category:'Mains',cal:380,protein:14,cost:180,veg:true,badge:null},
+    {icon:'🍵',name:'Masala Chai',category:'Beverages',cal:90,protein:2,cost:40,veg:true,badge:null}
+  ],
+  chinese: [
+    {icon:'🍜',name:'Veg Hakka Noodles',category:'Mains',cal:420,protein:10,cost:170,veg:true,badge:'Popular'},
+    {icon:'🌶️',name:'Chilli Chicken',category:'Starters',cal:380,protein:24,cost:230,veg:false,badge:'Popular'},
+    {icon:'🥟',name:'Vegetable Spring Rolls',category:'Starters',cal:260,protein:6,cost:150,veg:true,badge:null},
+    {icon:'🧋',name:'Iced Lemon Tea',category:'Beverages',cal:110,protein:0,cost:80,veg:true,badge:null}
+  ],
+  italian: [
+    {icon:'🍕',name:'Margherita Pizza',category:'Pizza',cal:650,protein:22,cost:280,veg:true,badge:'Popular'},
+    {icon:'🍝',name:'Pasta Alfredo',category:'Mains',cal:520,protein:16,cost:250,veg:true,badge:null},
+    {icon:'🥖',name:'Garlic Bread',category:'Sides',cal:300,protein:7,cost:130,veg:true,badge:null},
+    {icon:'🍰',name:'Tiramisu',category:'Desserts',cal:340,protein:5,cost:180,veg:true,badge:null}
+  ],
+  japanese: [
+    {icon:'🍣',name:'California Roll',category:'Sushi',cal:280,protein:12,cost:320,veg:false,badge:'Popular'},
+    {icon:'🍥',name:'Miso Soup',category:'Starters',cal:90,protein:6,cost:120,veg:true,badge:null},
+    {icon:'🍗',name:'Chicken Teriyaki',category:'Mains',cal:410,protein:26,cost:340,veg:false,badge:null},
+    {icon:'🍵',name:'Green Tea',category:'Beverages',cal:5,protein:0,cost:90,veg:true,badge:null}
+  ],
+  cafe: [
+    {icon:'☕',name:'Cappuccino',category:'Beverages',cal:120,protein:6,cost:150,veg:true,badge:'Popular'},
+    {icon:'🥐',name:'Butter Croissant',category:'Bakery',cal:310,protein:6,cost:140,veg:true,badge:null},
+    {icon:'🥪',name:'Grilled Sandwich',category:'Snacks',cal:340,protein:10,cost:170,veg:true,badge:null},
+    {icon:'🍰',name:'Chocolate Cake Slice',category:'Desserts',cal:390,protein:5,cost:150,veg:true,badge:null}
+  ],
+  fast_food: [
+    {icon:'🍔',name:'Veg Burger',category:'Burgers',cal:420,protein:10,cost:150,veg:true,badge:'Popular'},
+    {icon:'🍔',name:'Chicken Burger',category:'Burgers',cal:480,protein:22,cost:190,veg:false,badge:'Popular'},
+    {icon:'🍟',name:'French Fries',category:'Sides',cal:330,protein:4,cost:99,veg:true,badge:null},
+    {icon:'🥤',name:'Soft Drink',category:'Beverages',cal:150,protein:0,cost:70,veg:true,badge:null}
+  ],
+  default: [
+    {icon:'🍽️',name:"Chef's Special Thali",category:'Mains',cal:520,protein:20,cost:220,veg:true,badge:'Popular'},
+    {icon:'🥗',name:'Seasonal Salad',category:'Salads',cal:210,protein:8,cost:140,veg:true,badge:null},
+    {icon:'🍗',name:"House Special",category:'Mains',cal:440,protein:26,cost:260,veg:false,badge:null},
+    {icon:'🥤',name:'Refreshing Drink',category:'Beverages',cal:120,protein:1,cost:80,veg:true,badge:null}
+  ]
+};
+
+/* Picks a template based on the OSM cuisine tag (falls back to the
+   generic "default" set when cuisine is missing/unrecognised). */
+function pickGenericMenu(cuisineRaw){
+  const c = (cuisineRaw||'').toLowerCase();
+  if(/indian|north_indian|south_indian|punjabi|mughlai/.test(c)) return GENERIC_MENU_TEMPLATES.indian;
+  if(/chinese|asian|noodle|thai|wok/.test(c)) return GENERIC_MENU_TEMPLATES.chinese;
+  if(/italian|pizza|pasta/.test(c)) return GENERIC_MENU_TEMPLATES.italian;
+  if(/japanese|sushi/.test(c)) return GENERIC_MENU_TEMPLATES.japanese;
+  if(/cafe|coffee/.test(c)) return GENERIC_MENU_TEMPLATES.cafe;
+  if(/burger|fast_food|sandwich/.test(c)) return GENERIC_MENU_TEMPLATES.fast_food;
+  return GENERIC_MENU_TEMPLATES.default;
+}
+
+/* Snapshot of the curated starter list, used whenever geolocation/Places
+   isn't available so the page never shows an empty or broken state. */
+const DEFAULT_RESTAURANTS = RESTAURANTS.slice();
+
+/* =====================================================
+   BROWSER GEOLOCATION API — used to get the user's current position
+===================================================== */
+
+/* Wraps navigator.geolocation in a Promise. */
+function getCurrentLocation(){
+  return new Promise((resolve, reject)=>{
+    if(!('geolocation' in navigator)){
+      reject({code:'unsupported', message:'Geolocation not supported'});
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos=>resolve({lat:pos.coords.latitude, lng:pos.coords.longitude}),
+      err=>reject(err),
+      {enableHighAccuracy:true, timeout:10000, maximumAge:60000}
+    );
+  });
+}
+
+/* =====================================================
+   OPENSTREETMAP + OVERPASS API — free, no key, no billing.
+   Replaces the earlier Google Places integration below.
+===================================================== */
+
+/* Public Overpass mirrors, tried in order in case one is
+   slow/unreachable/rate-limited — keeps the feature reliable. */
+const OVERPASS_ENDPOINTS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+  'https://overpass.openstreetmap.ru/api/interpreter'
+];
+
+/* Requirement: fetch nearby restaurants within 5 km using Overpass API.
+   Queries OSM for amenity=restaurant (also fast_food/cafe so results
+   aren't too sparse in smaller towns) within NEARBY_RADIUS_METERS. */
+async function searchNearbyRestaurantsGoogle(lat, lng){
+  const query = `[out:json][timeout:20];(
+    node["amenity"="restaurant"](around:${NEARBY_RADIUS_METERS},${lat},${lng});
+    node["amenity"="fast_food"](around:${NEARBY_RADIUS_METERS},${lat},${lng});
+    node["amenity"="cafe"](around:${NEARBY_RADIUS_METERS},${lat},${lng});
+  );out body 40;`;
+
+  let lastError = null;
+  for(const endpoint of OVERPASS_ENDPOINTS){
+    try{
+      const controller = new AbortController();
+      const killer = setTimeout(()=>controller.abort(), 20000);
+      // POST is Overpass's recommended method — more reliable across
+      // mirrors than a GET query string (some proxies/CDNs mishandle
+      // long GET URLs or cache them oddly).
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          'Accept': '*/*' // avoids a known 406 "Not Acceptable" quirk on some Overpass mirrors
+        },
+        body: 'data=' + encodeURIComponent(query),
+        signal: controller.signal
+      });
+      clearTimeout(killer);
+      if(!res.ok) throw new Error(endpoint+' responded with HTTP '+res.status);
+      const data = await res.json();
+      const elements = (data.elements||[]).filter(e=>e.tags && e.tags.name && e.lat!=null && e.lon!=null);
+      return elements;
+    }catch(err){
+      console.warn('Overpass mirror failed:', endpoint, err && (err.message || err.name));
+      lastError = err; // try next mirror
+    }
+  }
+  throw lastError || new Error('All Overpass endpoints failed');
+}
+
+/* OSM's opening_hours tag is free-text (e.g. "Mo-Su 09:00-22:00" or
+   "24/7") and fully parsing it is out of scope here — we only handle
+   the unambiguous "24/7" case and otherwise leave status unknown
+   rather than guess, matching how the UI already hides the badge when
+   openNow is undefined. */
+function determineOpenStatusFromTags(tags){
+  const oh = tags && tags.opening_hours;
+  if(!oh) return undefined;
+  if(oh.trim()==='24/7') return true;
+  return undefined;
+}
+
+function buildOsmAddress(tags){
+  if(!tags) return '';
+  const parts = [
+    [tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' '),
+    tags['addr:suburb'] || tags['addr:neighbourhood'],
+    tags['addr:city']
+  ].filter(Boolean);
+  return parts.join(', ');
+}
+
+/* Requirement: return name, address, latitude, longitude and distance,
+   in the same card shape the rest of the app already renders — and
+   attaches a local menu (or null → "Menu Coming Soon"). */
+function mapOsmElementToCard(el, userLat, userLng){
+  const dist = haversine(userLat, userLng, el.lat, el.lon);
+  const tags = el.tags || {};
+  const name = tags.name || 'Restaurant';
+  const cuisineTag = tags.cuisine ? tags.cuisine.replace(/_/g,' ').split(';').join(', ') : null;
+  const address = buildOsmAddress(tags);
+
+  // Prefer a known brand's real menu; otherwise fall back to a
+  // cuisine-based generic menu so every restaurant shows something.
+  const knownMenu = lookupMenuForRestaurant(name);
+  const menu = knownMenu || pickGenericMenu(tags.cuisine || tags.amenity);
+
+  return {
+    name,
+    cuisine: cuisineTag || address || (tags.amenity==='cafe' ? 'Cafe' : 'Restaurant'),
+    address,
+    lat: el.lat,
+    lng: el.lon,
+    rating: null, // OpenStreetMap doesn't provide ratings
+    eta: Math.round(15+dist*6)+'–'+Math.round(22+dist*6)+' min',
+    distance: dist.toFixed(1)+' km away',
+    icon: getIconForCuisine(tags.cuisine, tags.amenity),
+    photo: null, // OpenStreetMap doesn't provide photos
+    badge: dist<1.5 ? 'Healthy' : 'AI Recommended',
+    openNow: determineOpenStatusFromTags(tags),
+    _dist: dist,
+    menu,
+    menuIsEstimated: !knownMenu // true when we used the generic cuisine-based menu
+  };
+}
+
+function resetToDefaultRestaurants(){
+  RESTAURANTS = DEFAULT_RESTAURANTS.slice();
+  activeCategory = 'All';
+  document.querySelectorAll('.cat-item').forEach(c=>c.classList.remove('active'));
+  renderNearbyGrid(RESTAURANTS);
+}
+
+/* The "Use My Location" button handler — gets permission + coordinates,
+   queries Overpass, and fails gracefully at every step (unsupported
+   browser, denied permission, network/API error, zero results). No API
+   key, billing account, or Google Cloud setup needed anywhere here. */
+async function findNearbyRestaurants(){
+  const btn = document.getElementById('locateBtn');
+  const status = document.getElementById('locateStatus');
+  const attribution = document.getElementById('dataAttribution');
+
+  // Browsers send Origin: null when a page is opened directly as a
+  // file:// (double-clicked) rather than served over http(s). Most
+  // Overpass mirrors reject that null origin under CORS, so the live
+  // search will silently fail. Warn clearly instead of just erroring.
+  if(location.protocol === 'file:'){
+    status.textContent = '⚠️ Live search needs this page served over http:// (e.g. VS Code "Live Server"), not opened directly as a file — showing our featured picks instead.';
+    toast('Open this page via a local server to enable live search');
+    resetToDefaultRestaurants();
+    return;
+  }
+
+  btn.textContent = 'Locating...';
+  btn.disabled = true;
+  status.textContent = 'Finding your location...';
+  attribution.style.display = 'none';
+  showNearbySkeleton();
+
+  // Step 1: Browser Geolocation API
+  let coords;
+  try{
+    coords = await getCurrentLocation();
+  }catch(err){
+    btn.textContent = '📍 Use My Location';
+    btn.disabled = false;
+    if(err && err.code===1){ // PERMISSION_DENIED
+      status.textContent = 'Location access denied — showing our featured picks instead.';
+      toast('Location permission denied');
+    } else if(err && err.code==='unsupported'){
+      status.textContent = 'Location isn\'t supported in this browser — showing our featured picks.';
+      toast('Location not supported here');
+    } else {
+      status.textContent = 'Couldn\'t get your location — showing our featured picks instead.';
+      toast('Could not detect your location');
+    }
+    resetToDefaultRestaurants();
+    return;
+  }
+
+  // Step 2: Overpass API (OpenStreetMap) nearby search, 5 km radius
+  status.textContent = 'Searching restaurants near you...';
+  try{
+    const elements = await searchNearbyRestaurantsGoogle(coords.lat, coords.lng);
+    if(!elements.length) throw new Error('zero-results');
+
+    const mapped = elements
+      .map(el=>mapOsmElementToCard(el, coords.lat, coords.lng))
+      .sort((a,b)=>a._dist-b._dist)
+      .slice(0,18);
+
+    RESTAURANTS = mapped;
+    activeCategory = 'All';
+    document.querySelectorAll('.cat-item').forEach(c=>c.classList.remove('active'));
+    renderNearbyGrid(RESTAURANTS);
+    status.textContent = '📍 Showing '+mapped.length+' restaurants within 5 km of you.';
+    attribution.style.display = 'block';
+    toast('Found restaurants near you');
+  }catch(err){
+    console.error('Overpass lookup failed:', err);
+    status.textContent = (''+(err&&err.message||'')).indexOf('zero-results')>-1
+      ? 'No restaurants found within 5 km — showing our featured picks instead.'
+      : 'Couldn\'t reach OpenStreetMap right now — showing our featured picks instead.';
+    toast('Live search unavailable — showing featured picks');
+    resetToDefaultRestaurants();
+  }
+
+  btn.textContent = '📍 Use My Location';
+  btn.disabled = false;
+}
+
+/* Requirement 14: skeleton loading state while restaurants are fetched. */
+function showNearbySkeleton(){
+  const grid = document.getElementById('nearbyGrid');
+  grid.innerHTML = Array(3).fill('<div><div class="skeleton" style="height:130px;border-radius:24px 24px 0 0;"></div><div class="skeleton" style="height:80px;margin-top:2px;border-radius:0 0 24px 24px;"></div></div>').join('');
+}
+
+/* Requirement 5 & 6: renders the nearby grid — now photo, rating,
+   distance, address and live open/closed status aware. Falls back to
+   the emoji icon when a place has no photo. */
+function renderNearbyGrid(list){
+  DISPLAYED_RESTAURANTS = list;
+  const grid = document.getElementById('nearbyGrid');
+  if(list.length===0){
+    grid.innerHTML = '<p style="color:var(--soft);font-size:13.5px;grid-column:1/-1;padding:20px 0;">No restaurants match that category right now — try "All" instead.</p>';
+    return;
+  }
+  grid.innerHTML = list.map((r,i)=>{
+    const imgStyle = r.photo ? ` style="background:url('${r.photo.replace(/'/g,"%27")}') center/cover no-repeat;"` : '';
+    const openBadge = r.openNow===true
+      ? '<span style="color:var(--primary-dark);font-weight:700;font-size:11.5px;">🟢 Open now</span>'
+      : r.openNow===false
+        ? '<span style="color:var(--secondary);font-weight:700;font-size:11.5px;">🔴 Closed</span>'
+        : '';
+    return `
+    <div class="card food-card" onclick="openRestaurant(${i})" style="cursor:pointer;">
+      <div class="img"${imgStyle}>${r.photo?'':r.icon}<div class="badges"><span class="badge ${r.badge==='Healthy'?'badge-green':'badge-orange'}">${r.badge}</span></div>${r.distance?`<span class="dist-pill">${r.distance}</span>`:''}</div>
+      <div class="body"><h4>${r.name}</h4><p style="font-size:12px;color:var(--soft);">${r.cuisine||r.address||''}</p>
+      <div class="meta"><span>⭐ ${r.rating||'New'} · ${r.eta}</span>${openBadge}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderRestaurantDirectory(list){
+  const grid = document.getElementById('restaurantDirectoryGrid');
+  if(!grid) return;
+  grid.innerHTML = list.map(r=>`
+    <div class="card food-card">
+      <div class="img">${r.icon||'🍽️'}<div class="badges"><span class="badge ${r.badge==='Healthy'?'badge-green':'badge-orange'}">${r.badge||'Popular'}</span></div></div>
+      <div class="body"><h4>${r.name}</h4><p style="font-size:12px;color:var(--soft);">${r.cuisine||'Restaurant'}</p>
+      <div class="meta"><span>⭐ ${r.rating||'New'} · ${r.eta||'Nearby'}</span>${r.distance?`<span class="price">${r.distance}</span>`:''}</div></div>
+    </div>`).join('');
+}
+
+/* ---------- AI Meal data ---------- */
+const MEAL_DB = {
+  'Weight Loss':{Veg:[{icon:'🥣',name:'Moong Dal Chilla + Mint Chutney',sub:'Breakfast',cal:220,protein:14,carbs:26,fat:6,cost:60},
+                       {icon:'🥗',name:'Chickpea & Cucumber Salad',sub:'Lunch',cal:310,protein:16,carbs:34,fat:9,cost:110},
+                       {icon:'🍲',name:'Palak Tofu with Brown Rice',sub:'Dinner',cal:380,protein:22,carbs:40,fat:10,cost:140}],
+                 'Non-Veg':[{icon:'🍳',name:'Egg White Omelette + Veggies',sub:'Breakfast',cal:210,protein:20,carbs:8,fat:8,cost:70},
+                       {icon:'🥙',name:'Grilled Chicken Salad',sub:'Lunch',cal:340,protein:34,carbs:18,fat:12,cost:180},
+                       {icon:'🍗',name:'Tandoori Fish with Sauteed Greens',sub:'Dinner',cal:390,protein:36,carbs:14,fat:14,cost:220}],
+                 Vegan:[{icon:'🥤',name:'Berry Oat Smoothie',sub:'Breakfast',cal:230,protein:9,carbs:38,fat:5,cost:80},
+                       {icon:'🥗',name:'Quinoa Chickpea Salad',sub:'Lunch',cal:330,protein:15,carbs:42,fat:8,cost:120},
+                       {icon:'🍲',name:'Tofu Vegetable Stir-fry',sub:'Dinner',cal:370,protein:20,carbs:38,fat:11,cost:150}]},
+  'Muscle Gain':{Veg:[{icon:'🥣',name:'Paneer Bhurji + Multigrain Toast',sub:'Breakfast',cal:420,protein:26,carbs:36,fat:16,cost:90},
+                       {icon:'🍛',name:'Rajma Rice Bowl + Curd',sub:'Lunch',cal:560,protein:28,carbs:78,fat:12,cost:150},
+                       {icon:'🧆',name:'Soya Chunk Curry with Rice',sub:'Dinner',cal:540,protein:34,carbs:64,fat:14,cost:160}],
+                 'Non-Veg':[{icon:'🍳',name:'3-Egg Omelette + Whole Wheat Toast',sub:'Breakfast',cal:440,protein:30,carbs:32,fat:18,cost:100},
+                       {icon:'🍗',name:'Chicken Breast Rice Bowl',sub:'Lunch',cal:610,protein:48,carbs:62,fat:16,cost:230},
+                       {icon:'🐟',name:'Grilled Salmon with Sweet Potato',sub:'Dinner',cal:580,protein:42,carbs:50,fat:20,cost:320}],
+                 Vegan:[{icon:'🥤',name:'Pea Protein Shake + Banana',sub:'Breakfast',cal:400,protein:28,carbs:44,fat:9,cost:110},
+                       {icon:'🍛',name:'Tofu & Chickpea Rice Bowl',sub:'Lunch',cal:560,protein:30,carbs:70,fat:14,cost:170},
+                       {icon:'🍲',name:'Lentil & Tempeh Curry',sub:'Dinner',cal:520,protein:32,carbs:58,fat:13,cost:180}]},
+  'Maintain Weight':{Veg:[{icon:'🥞',name:'Vegetable Poha',sub:'Breakfast',cal:300,protein:8,carbs:48,fat:8,cost:60},
+                       {icon:'🍛',name:'Vegetable Thali (Roti + Dal + Sabzi)',sub:'Lunch',cal:520,protein:18,carbs:70,fat:14,cost:140},
+                       {icon:'🍲',name:'Paneer Curry with Roti',sub:'Dinner',cal:480,protein:22,carbs:52,fat:16,cost:170}],
+                 'Non-Veg':[{icon:'🥪',name:'Chicken Sandwich',sub:'Breakfast',cal:340,protein:20,carbs:36,fat:10,cost:110},
+                       {icon:'🍚',name:'Chicken Biryani (Half)',sub:'Lunch',cal:560,protein:28,carbs:64,fat:18,cost:200},
+                       {icon:'🍗',name:'Butter Chicken with Rice',sub:'Dinner',cal:540,protein:30,carbs:52,fat:20,cost:250}],
+                 Vegan:[{icon:'🥣',name:'Overnight Oats with Almond Milk',sub:'Breakfast',cal:320,protein:10,carbs:46,fat:9,cost:90},
+                       {icon:'🍛',name:'Chana Masala with Rice',sub:'Lunch',cal:520,protein:18,carbs:72,fat:12,cost:130},
+                       {icon:'🍲',name:'Mixed Veg Curry with Roti',sub:'Dinner',cal:460,protein:14,carbs:58,fat:13,cost:140}]}
+};
+let currentPlan=[];
+
+function generateMeal(){
+  const goal=document.querySelector('.goal-card.selected').dataset.goal;
+  const pref=document.querySelector('#prefChips .chip.selected').dataset.pref;
+  document.getElementById('planGoalBadge').textContent=goal;
+
+  document.getElementById('plannerSkeleton').style.display='block';
+  document.getElementById('planResult').classList.remove('show');
+
+  setTimeout(()=>{
+    currentPlan = MEAL_DB[goal][pref].map(m=>({...m}));
+    renderPlan();
+    document.getElementById('plannerSkeleton').style.display='none';
+    document.getElementById('planResult').classList.add('show');
+  },900);
+}
+
+function renderPlan(){
+  const wrap=document.getElementById('mealCards');
+  wrap.innerHTML='';
+  currentPlan.forEach((m,i)=>{
+    const el=document.createElement('div');
+    el.className='card meal-card';
+    el.innerHTML=`
+      <div class="mc-top">
+        <div class="mc-icon">${m.icon}</div>
+        <div style="flex:1;">
+          <h4>${m.name}</h4>
+          <p class="sub">${m.sub}</p>
+        </div>
+        <span class="badge badge-green">₹${m.cost}</span>
+      </div>
+      <div class="macro-row">
+        <div class="macro"><div class="num">${m.cal}</div><div class="lab">Calories</div></div>
+        <div class="macro"><div class="num">${m.protein}g</div><div class="lab">Protein</div></div>
+        <div class="macro"><div class="num">${m.carbs}g</div><div class="lab">Carbs</div></div>
+        <div class="macro"><div class="num">${m.fat}g</div><div class="lab">Fat</div></div>
+      </div>
+      <div class="mc-actions">
+        <button class="btn btn-ghost" onclick="replaceMeal(${i})">↻ Replace</button>
+        <button class="btn btn-secondary" onclick='addToCart({icon:"${m.icon}",name:"${m.name}",cal:${m.cal},protein:${m.protein},cost:${m.cost}})'>Add to Cart</button>
+      </div>`;
+    wrap.appendChild(el);
+  });
+  updateSummary();
+}
+
+const ALT_ICONS=['🥙','🍜','🥘','🍱','🥪','🍲'];
+function replaceMeal(i){
+  const m=currentPlan[i];
+  m.cal=Math.max(180, m.cal + (Math.floor(Math.random()*3)-1)*30);
+  m.protein=Math.max(6, m.protein + (Math.floor(Math.random()*3)-1)*4);
+  m.carbs=Math.max(10, m.carbs + (Math.floor(Math.random()*3)-1)*5);
+  m.fat=Math.max(4, m.fat + (Math.floor(Math.random()*3)-1)*3);
+  m.cost=Math.max(50, m.cost + (Math.floor(Math.random()*3)-1)*20);
+  m.icon=ALT_ICONS[Math.floor(Math.random()*ALT_ICONS.length)];
+  const names={Breakfast:['Sprouts Salad Bowl','Vegetable Upma','Peanut Butter Toast'],Lunch:['Millet Khichdi Bowl','Vegetable Pulao & Curd','Grilled Veg Wrap'],Dinner:['Vegetable Stew with Rice','Roasted Veg & Hummus Bowl','Sabzi with Multigrain Roti']};
+  const pool=names[m.sub]||["Chef's Special Bowl"];
+  m.name=pool[Math.floor(Math.random()*pool.length)];
+  renderPlan();
+  toast('Swapped for a new option');
+}
+
+function updateSummary(){
+  const totals=currentPlan.reduce((a,m)=>({cal:a.cal+m.cal,protein:a.protein+m.protein,carbs:a.carbs+m.carbs,fat:a.fat+m.fat,cost:a.cost+m.cost}),{cal:0,protein:0,carbs:0,fat:0,cost:0});
+  document.getElementById('estCost').textContent='₹'+totals.cost;
+  document.getElementById('nutriSummary').innerHTML=`
+    <div class="macro"><div class="num">${totals.cal}</div><div class="lab">Total Calories</div></div>
+    <div class="macro"><div class="num">${totals.protein}g</div><div class="lab">Protein</div></div>
+    <div class="macro"><div class="num">${totals.carbs}g</div><div class="lab">Carbs</div></div>
+    <div class="macro"><div class="num">${totals.fat}g</div><div class="lab">Fat</div></div>`;
+}
+
+function orderCompleteMeal(){
+  currentPlan.forEach(m=>addToCart({icon:m.icon, name:m.name, cal:m.cal, protein:m.protein, cost:m.cost}));
+  toast('✦ Full day plan added to cart');
+  setTimeout(()=>goTo('cart'), 600);
+}
+
+/* ---------- Home search ---------- */
+function searchHome(query){
+  const q = (query||'').trim().toLowerCase();
+  if(!q){ toast('Type something to search'); return; }
+
+  // Search nearby restaurants by name/cuisine
+  const matchedRestaurants = RESTAURANTS.filter(r=>
+    (r.name||'').toLowerCase().indexOf(q)>-1 || (r.cuisine||'').toLowerCase().indexOf(q)>-1
+  );
+  // Search trending meals by name
+  const matchedMeal = TRENDING_FOODS.find(f=>f.name.toLowerCase().indexOf(q)>-1);
+
+  if(matchedRestaurants.length){
+    activeCategory = 'All';
+    document.querySelectorAll('.cat-item').forEach(c=>c.classList.remove('active'));
+    renderNearbyGrid(matchedRestaurants);
+    document.getElementById('locateStatus').textContent = 'Showing '+matchedRestaurants.length+' result'+(matchedRestaurants.length===1?'':'s')+' for "'+query+'".';
+    document.getElementById('nearbyGrid').scrollIntoView({behavior:'smooth', block:'center'});
+    toast('Found '+matchedRestaurants.length+' match'+(matchedRestaurants.length===1?'':'es'));
+  } else if(matchedMeal){
+    showFoodDetails(matchedMeal);
+  } else {
+    toast('No matches for "'+query+'" — try a cuisine or dish name');
+  }
+}
+
+/* ---------- Init ---------- */
+renderCart();
+goTo('splash');
+</script>
+</body>
+</html>
